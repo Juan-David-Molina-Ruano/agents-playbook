@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" width="960" height="320" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Ciclo de trabajo con la skill playbook</title>
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6B7280"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="318" rx="16" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="40" y="44" font-size="20" font-weight="700" fill="#111827">Cómo se trabaja</text>
+
+  <!-- Paso 1 -->
+  <rect x="40" y="76" width="160" height="104" rx="12" fill="#EEF2FF" stroke="#4F46E5"/>
+  <text x="120" y="104" font-size="13" font-weight="700" fill="#4F46E5" text-anchor="middle">1 · ARRANCAR</text>
+  <text x="120" y="130" font-size="13.5" font-family="ui-monospace, Consolas, monospace" fill="#111827" text-anchor="middle">init</text>
+  <text x="120" y="148" font-size="12" fill="#6B7280" text-anchor="middle">o</text>
+  <text x="120" y="166" font-size="13.5" font-family="ui-monospace, Consolas, monospace" fill="#111827" text-anchor="middle">nuevo</text>
+
+  <line x1="208" y1="128" x2="234" y2="128" stroke="#6B7280" stroke-width="2" marker-end="url(#f)"/>
+
+  <!-- Paso 2 -->
+  <rect x="242" y="76" width="160" height="104" rx="12" fill="#F0FDFA" stroke="#0D9488"/>
+  <text x="322" y="104" font-size="13" font-weight="700" fill="#0D9488" text-anchor="middle">2 · ESPECIFICAR</text>
+  <text x="322" y="134" font-size="13.5" font-family="ui-monospace, Consolas, monospace" fill="#111827" text-anchor="middle">spec &lt;tema&gt;</text>
+  <text x="322" y="158" font-size="12" fill="#6B7280" text-anchor="middle">crea SPEC-0007</text>
+
+  <line x1="410" y1="128" x2="436" y2="128" stroke="#6B7280" stroke-width="2" marker-end="url(#f)"/>
+
+  <!-- Paso 3 -->
+  <rect x="444" y="76" width="160" height="104" rx="12" fill="#F9FAFB" stroke="#9CA3AF"/>
+  <text x="524" y="104" font-size="13" font-weight="700" fill="#374151" text-anchor="middle">3 · CONSTRUIR</text>
+  <text x="524" y="134" font-size="12.5" fill="#111827" text-anchor="middle">«implementar</text>
+  <text x="524" y="152" font-size="12.5" fill="#111827" text-anchor="middle">SPEC-0007»</text>
+
+  <line x1="612" y1="128" x2="638" y2="128" stroke="#6B7280" stroke-width="2" marker-end="url(#f)"/>
+
+  <!-- Paso 4 -->
+  <rect x="646" y="76" width="130" height="104" rx="12" fill="#FDF2F8" stroke="#DB2777"/>
+  <text x="711" y="104" font-size="13" font-weight="700" fill="#DB2777" text-anchor="middle">4 · APRENDER</text>
+  <text x="711" y="134" font-size="13.5" font-family="ui-monospace, Consolas, monospace" fill="#111827" text-anchor="middle">aprender</text>
+  <text x="711" y="158" font-size="12" fill="#6B7280" text-anchor="middle">si algo falló</text>
+
+  <line x1="784" y1="128" x2="810" y2="128" stroke="#6B7280" stroke-width="2" marker-end="url(#f)"/>
+
+  <!-- Paso 5 -->
+  <rect x="818" y="76" width="112" height="104" rx="12" fill="#FFFBEB" stroke="#D97706"/>
+  <text x="874" y="104" font-size="13" font-weight="700" fill="#D97706" text-anchor="middle">5 · MEJORAR</text>
+  <text x="874" y="134" font-size="13" font-family="ui-monospace, Consolas, monospace" fill="#111827" text-anchor="middle">actualizar</text>
+  <text x="874" y="158" font-size="12" fill="#6B7280" text-anchor="middle">en otros</text>
+  <text x="874" y="172" font-size="12" fill="#6B7280" text-anchor="middle">proyectos</text>
+
+  <!-- Retorno -->
+  <path d="M874,188 C874,250 322,250 322,188" fill="none" stroke="#9CA3AF" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#f)"/>
+  <text x="598" y="266" font-size="12.5" fill="#6B7280" text-anchor="middle">la siguiente spec ya trae las lecciones de la anterior</text>
+
+  <text x="40" y="300" font-size="12.5" fill="#6B7280">En cualquier momento:</text>
+  <text x="178" y="300" font-size="12.5" font-family="ui-monospace, Consolas, monospace" fill="#111827">personal</text>
+  <text x="248" y="300" font-size="12.5" fill="#6B7280">(tus reglas y subagentes) ·</text>
+  <text x="420" y="300" font-size="12.5" font-family="ui-monospace, Consolas, monospace" fill="#111827">estado</text>
+  <text x="472" y="300" font-size="12.5" fill="#6B7280">(qué tiene el proyecto, qué falta)</text>
+</svg>
