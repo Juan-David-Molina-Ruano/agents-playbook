@@ -123,6 +123,18 @@ herramienta) se consultan en su documentación oficial y se anotan en el proyect
 - **Cómo comprobarla:** revisar que el almacenamiento no tenga acceso público ni dominio
   asociado, y una prueba de que ningún endpoint devuelve el archivo.
 
+### Lo que se genera para versionar no lleva datos de la máquina
+
+- **Regla:** un archivo que una herramienta escribe dentro del proyecto (marcadores,
+  configuraciones generadas, manifiestos, logs que se suben) no guarda rutas absolutas,
+  nombres de usuario, nombres de equipo ni otros datos del entorno de quien lo generó. Si
+  hace falta una ruta, va relativa al proyecto o se calcula al usarla. Un campo que nadie
+  lee no se escribe.
+- **Por qué:** un marcador guardaba la ruta completa del equipo de quien instaló, y al
+  versionar el proyecto esa ruta quedaba publicada en el historial.
+- **Cómo comprobarla:** generar el archivo y buscar en él la carpeta personal y el nombre de
+  usuario; la búsqueda no debe encontrar nada.
+
 ## Reportes y documentos generados
 
 ### Un solo modelo de contenido, varios formatos

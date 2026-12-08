@@ -181,7 +181,7 @@ function createLink(dest) {
 
 function createCopy(dest, scope) {
   fs.cpSync(SKILL_SRC, dest, { recursive: true });
-  const info = { skill: SKILL_NAME, version: repoVersion(), date: new Date().toISOString(), scope, source: REPO_DIR };
+  const info = { skill: SKILL_NAME, version: repoVersion(), date: new Date().toISOString(), scope };
   fs.writeFileSync(path.join(dest, MARKER), JSON.stringify(info, null, 2) + "\n");
 }
 
