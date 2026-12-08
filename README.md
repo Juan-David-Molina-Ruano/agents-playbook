@@ -68,3 +68,9 @@ despliega.
 
 Node 18 o superior, solo para el instalador (un archivo sin dependencias). El resto son archivos
 Markdown.
+
+## Licencia
+
+[GPL-3.0](LICENSE): puedes usarla, copiarla, modificarla y compartirla libremente. Si distribuyes
+una versión modificada, debe seguir abierta y bajo la misma licencia. Los aportes por pull request
+se aceptan bajo GPL-3.0.
