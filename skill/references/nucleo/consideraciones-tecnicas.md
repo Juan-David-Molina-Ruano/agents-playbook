@@ -7,7 +7,7 @@ proyecto. Lectura obligatoria al empezar a implementar.
 > llevarlo a un proyecto (`docs/estandar/consideraciones-tecnicas.md`) se copian **solo las
 > secciones que aplican** (sin base de datos, sin «Datos»; sin interfaz, sin «Interfaz») y se
 > agrega al final una sección «Propias del proyecto», vacía hasta el primer fallo. Una regla
-> nueva que sirva en cualquier proyecto vuelve acá (ver `mejora-continua.md`).
+> nueva que sirva en cualquier proyecto vuelve aquí (ver `mejora-continua.md`).
 
 Cada una tiene la misma forma:
 
@@ -16,7 +16,7 @@ Cada una tiene la misma forma:
 - **Cómo comprobarla:** la prueba o el chequeo que la cubre.
 
 Los detalles de una tecnología concreta (límites numéricos de un motor, comandos de una
-herramienta) se consultan en su documentación oficial y se anotan en el proyecto, no acá.
+herramienta) se consultan en su documentación oficial y se anotan en el proyecto, no aquí.
 
 ## Datos
 
@@ -80,7 +80,7 @@ herramienta) se consultan en su documentación oficial y se anotan en el proyect
 - **Cómo comprobarla:** mover y verificar los dos lados; que un traslado rechazado no
   deje registros huérfanos.
 
-### Editar no debe pisar lo que no se tocó
+### Editar no debe sobrescribir lo que no se modificó
 
 - **Regla:** al editar, la pantalla precarga lo actual y el servidor actualiza **solo los
   campos que llegan y cambiaron**. Un campo ausente significa «sin cambio», nunca
@@ -139,7 +139,7 @@ herramienta) se consultan en su documentación oficial y se anotan en el proyect
 
 ### Un solo modelo de contenido, varios formatos
 
-- **Regla:** cada reporte se arma una vez como un modelo de contenido y todos los
+- **Regla:** cada reporte se construye una vez como un modelo de contenido y todos los
   formatos (pantalla, PDF, hoja de cálculo) solo lo dibujan. Un cambio de columnas,
   totales o formato de números se hace en el modelo, nunca en un solo formato.
 - **Por qué:** cuando cada formato tenía su lógica, uno mostraba una diferencia que el
@@ -186,7 +186,7 @@ herramienta) se consultan en su documentación oficial y se anotan en el proyect
 
 ## Requerimientos
 
-### Verificar si un documento trae imágenes antes de dar la spec por completa
+### Verificar si un documento contiene imágenes antes de dar la spec por completa
 
 - **Regla:** al partir de un requerimiento en PDF, comprobar si tiene imágenes embebidas
   por página, sin asumirlo por la cantidad de texto. Extraerlas a la carpeta de

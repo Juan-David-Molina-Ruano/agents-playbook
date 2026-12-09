@@ -37,7 +37,7 @@ Campo · tipo · obligatorio · formato · regla · ejemplo
 
 ## Impacto
 
-Qué módulos existentes toca, qué debe seguir funcionando igual y cómo se revierte.
+Qué módulos existentes se ven afectados, qué debe seguir funcionando igual y cómo se revierte.
 
 ## Criterios de éxito (medibles, sin tecnología)
 

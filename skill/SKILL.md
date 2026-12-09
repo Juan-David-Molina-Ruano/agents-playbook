@@ -1,6 +1,6 @@
 ---
 name: playbook
-description: Playbook de trabajo con agentes. Arma o actualiza la documentación y las reglas de un proyecto (AGENTS.md, CLAUDE.md, docs/estandar, docs/personal, índice, specs, pruebas, runbooks de despliegue, DESIGN.md, cerebro del proyecto) con un núcleo transversal más módulos por stack (Node, React, Rust…) e infraestructura (Cloudflare, Vercel…). Usar al iniciar un proyecto nuevo, al incorporar uno existente sin reglas, cuando se pida "configurar la documentación", "setup del proyecto", "playbook init", "actualizar las reglas", registrar una lección aprendida, o antes de delegar trabajo a agentes en un proyecto sin reglas escritas.
+description: Playbook de trabajo con agentes. Crea o actualiza la documentación y las reglas de un proyecto (AGENTS.md, CLAUDE.md, docs/estandar, docs/personal, índice, specs, pruebas, runbooks de despliegue, DESIGN.md, cerebro del proyecto) con un núcleo transversal más módulos por stack (Node, React, Rust…) e infraestructura (Cloudflare, Vercel…). Usar al iniciar un proyecto nuevo, al incorporar uno existente sin reglas, cuando se pida "configurar la documentación", "setup del proyecto", "playbook init", "actualizar las reglas", registrar una lección aprendida, o antes de delegar trabajo a agentes en un proyecto sin reglas escritas.
 argument-hint: "[init | nuevo | spec <tema> | actualizar | aprender <lección> | personal | estado]"
 ---
 
@@ -17,12 +17,12 @@ recibido: `$ARGUMENTS`. Sin argumento, diagnosticar (paso 1) y proponer el subco
 
 | Subcomando | Cuándo | Qué hace |
 | --- | --- | --- |
-| `init` | Proyecto **ya iniciado** (con código) | Lee el repo, arma un panorama y escribe la documentación inicial con lo observado |
-| `nuevo` | Proyecto **vacío o recién creado** | Pregunta lo mínimo y deja el setup base: plantillas, capas de reglas, stack e infraestructura |
-| `actualizar` | Proyecto que ya usa el playbook | Compara sus documentos con la versión actual de la skill y propone traer lo nuevo |
+| `init` | Proyecto **ya iniciado** (con código) | Analiza el repositorio, elabora un panorama y escribe la documentación inicial con lo observado |
+| `nuevo` | Proyecto **vacío o creado recientemente** | Solicita los datos mínimos y crea la configuración base: plantillas, capas de reglas, stack e infraestructura |
+| `actualizar` | Proyecto que ya usa el playbook | Compara sus documentos con la versión actual de la skill y propone incorporar las novedades |
 | `spec <tema>` | Hay que especificar algo nuevo | Crea `docs/specs/NNNN-tema/spec.md` con el siguiente ID libre, en `borrador`, y la suma al índice |
 | `aprender <lección>` | Tras un fallo o hallazgo | Registra la regla donde corresponde (proyecto o módulo del playbook) |
-| `personal` | Persona nueva en el proyecto, o cambió su setup | Copia su perfil de reglas a `docs/personal/` (no se versiona) y documenta sus subagentes |
+| `personal` | Persona nueva en el proyecto, o cambio en su configuración | Copia su perfil de reglas a `docs/personal/` (no se versiona) y documenta sus subagentes |
 | `estado` | Cuando haga falta | Informa qué documentos del playbook tiene el proyecto, cuáles faltan y cuáles están desactualizados |
 
 ## Cómo está organizada la skill
@@ -45,7 +45,7 @@ Criterio para ubicar una regla:
 
 Ejemplos de combinación: una web Next.js en Vercel carga `node` + `react` + `vercel`; una app
 Tauri con interfaz React carga `rust` + `node` + `react`; una CLI en Rust sin despliegue carga solo
-`rust`. Agregar un stack o un proveedor es crear su módulo; el núcleo no se toca.
+`rust`. Agregar un stack o un proveedor es crear su módulo; el núcleo no se modifica.
 
 ## Capas de reglas en el proyecto
 
@@ -80,7 +80,7 @@ Tauri con interfaz React carga `rust` + `node` + `react`; una CLI en Rust sin de
 
 ## Principios
 
-- **Nunca pisar lo existente.** Si un documento ya existe, se fusiona: se agrega lo que falta, en
+- **No sobrescribir lo existente.** Si un documento ya existe, se fusiona: se agrega lo que falta, en
   su formato y tono, y se avisa de lo que contradice. Ante un conflicto de reglas, se pregunta.
 - **Adaptar, no copiar a ciegas.** Cada documento se llena con datos reales (comandos, rutas,
   entornos) leyendo el código. Lo que no se pueda deducir queda como `[pendiente: …]`.
@@ -118,7 +118,7 @@ entornos? ¿**pruebas** automatizadas? ¿se escriben **specs**? ¿trabaja **un e
 
 ## `init`: proyecto ya iniciado
 
-1. Diagnóstico completo (paso 1). Si el repo es grande y la persona tiene un subagente de
+1. Diagnóstico completo (paso 1). Si el repositorio es grande y la persona tiene un subagente de
    exploración, delegarle el mapeo.
 2. Presentar un **panorama** corto: qué es, stack e infraestructura detectados (con los módulos que
    se cargarán), estructura, comandos, entornos, qué documentación existe y qué falta.
@@ -203,7 +203,7 @@ de un stack o proveedor, proponerla también al módulo del playbook.
 
 ## Agentes y delegación (opcional)
 
-El playbook **no trae ni instala subagentes**. Los crea cada persona (o el agente, a pedido de
+El playbook **no incluye ni instala subagentes**. Los crea cada persona (o el agente, a pedido de
 ella), y la skill solo los detecta y los referencia donde corresponde.
 
 ### Dónde los busca cada herramienta
@@ -224,7 +224,7 @@ Verificar estas rutas en la documentación oficial si cambia la versión de la h
 
 | Tipo de subagente | Dónde vive | Dónde se referencia |
 | --- | --- | --- |
-| **Dedicado al proyecto** (conoce sus reglas, su stack, sus rutas) | En el repo: `.claude/agents/`, `.codex/agents/`… | En `AGENTS.md`, sección «Subagentes del proyecto», porque es parte del proyecto y lo usa todo el equipo |
+| **Dedicado al proyecto** (conoce sus reglas, su stack, sus rutas) | En el repositorio: `.claude/agents/`, `.codex/agents/`… | En `AGENTS.md`, sección «Subagentes del proyecto», porque es parte del proyecto y lo usa todo el equipo |
 | **De propósito general** de la persona, que usa en este proyecto | En su carpeta global | En `docs/personal/agentes.md` (no se versiona), con qué reglas del proyecto se copian en cada encargo |
 | De propósito general que **no** aplica al proyecto | En su carpeta global | En ningún lado |
 
@@ -249,7 +249,7 @@ qué quedó como `[pendiente: …]` y quién lo resuelve; contradicciones encont
 
 ## Lo que esta skill no hace
 
-- No hace commits, no instala dependencias, no despliega y no toca el código de la aplicación.
+- No hace commits, no instala dependencias, no despliega y no modifica el código de la aplicación.
 - No decide cuestiones de producto.
 - No sube nada fuera del proyecto.
 

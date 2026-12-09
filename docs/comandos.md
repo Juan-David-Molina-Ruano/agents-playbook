@@ -2,111 +2,116 @@
 
 [← Volver al inicio](../README.md)
 
-La skill se usa con `/playbook <subcomando>`. En agentes sin comandos de barra se pide por nombre:
-«usa la skill playbook para `spec` de exportación a PDF». Sin subcomando, la skill diagnostica el
-proyecto y propone cuál conviene.
+La skill se invoca con `/playbook <subcomando>`. En agentes sin comandos de barra se solicita por su
+nombre, por ejemplo: «usar la skill playbook para crear la spec de exportación a PDF». Sin
+subcomando, la skill diagnostica el proyecto y propone el que corresponde.
 
-| Subcomando | Cuándo usarlo | Resultado |
+| Subcomando | Cuándo se usa | Resultado |
 | --- | --- | --- |
-| [`init`](#init) | El proyecto ya tiene código | Documentación inicial escrita con lo observado |
-| [`nuevo`](#nuevo) | El proyecto está vacío | Setup base listo para llenar |
-| [`spec <tema>`](#spec-tema) | Hay algo nuevo que especificar | `docs/specs/NNNN-tema/spec.md` con su ID |
-| [`aprender <lección>`](#aprender-lección) | Algo falló o se descubrió algo | Una regla nueva, en el lugar correcto |
-| [`actualizar`](#actualizar) | La skill mejoró desde la última vez | Lo nuevo traído al proyecto sin pisar lo propio |
-| [`personal`](#personal) | Persona nueva o cambió su setup | Sus reglas en `docs/personal/`, fuera de git |
-| [`estado`](#estado) | Cuando haga falta | Qué hay, qué falta y qué está desactualizado |
+| [`init`](#init) | El proyecto ya tiene código | Documentación inicial basada en lo observado |
+| [`nuevo`](#nuevo) | El proyecto está vacío | Configuración base lista para completar |
+| [`spec <tema>`](#spec-tema) | Hay una funcionalidad nueva que especificar | `docs/specs/NNNN-tema/spec.md` con su ID |
+| [`aprender <lección>`](#aprender-lección) | Se produjo un fallo o un hallazgo | Una regla nueva, ubicada en el segmento correcto |
+| [`actualizar`](#actualizar) | La skill tiene una versión más reciente | Incorporación de las novedades sin sobrescribir lo propio |
+| [`personal`](#personal) | Se incorpora una persona o cambia su configuración | Sus reglas en `docs/personal/`, fuera de git |
+| [`estado`](#estado) | En cualquier momento | Documentos presentes, faltantes y desactualizados |
 
-## Cómo decide la skill qué hacer
+## Cómo determina la skill qué hacer
 
-Todo subcomando arranca con un diagnóstico **de solo lectura**. Nada se escribe hasta que apruebas
-el plan.
+Todo subcomando comienza con un diagnóstico **de solo lectura**. No se escribe ningún archivo hasta
+que el plan está aprobado.
 
 ```mermaid
 flowchart TD
     D[Diagnóstico<br/>solo lectura] --> S{¿Qué encuentra?}
-    S -->|Sin docs ni código| N[nuevo]
-    S -->|Código sin docs| I[init]
-    S -->|Docs a medias| IA[init en modo auditoría]
+    S -->|Sin documentación ni código| N[nuevo]
+    S -->|Código sin documentación| I[init]
+    S -->|Documentación parcial| IA[init en modo auditoría]
     S -->|Ya usa el playbook| A[actualizar]
     N & I & IA & A --> P[Propone un plan]
-    P --> OK{¿Lo apruebas?}
+    P --> OK{¿Se aprueba?}
     OK -->|Sí| W[Escribe]
     OK -->|Ajustes| P
     W --> C[Informe de cierre:<br/>creado, omitido, pendiente]
 ```
 
-El diagnóstico revisa los manifiestos (`package.json`, `Cargo.toml`…) para saber **qué módulos de
-stack** cargar, la configuración de despliegue (`wrangler.*`, `vercel.json`…) para saber **qué
-módulos de infraestructura** aplican, y si hay [memoria persistente](engram.md) disponible.
+El diagnóstico revisa los manifiestos (`package.json`, `Cargo.toml`…) para determinar **qué
+módulos de stack** cargar, la configuración de despliegue (`wrangler.*`, `vercel.json`…) para
+determinar **qué módulos de infraestructura** aplican, y si hay [memoria persistente](engram.md)
+disponible.
 
 ## `init`
 
-Para un proyecto que ya existe. La skill:
+Para un proyecto existente. La skill:
 
-1. Lee el repositorio: estructura, scripts, pruebas, CI, base de datos, interfaz.
-2. Te muestra un **panorama** corto: qué es, qué stack detectó, qué documentación hay y qué falta.
-3. Propone la lista de documentos y espera tu visto bueno.
-4. Escribe con datos reales (comandos, rutas, entornos). Lo que no puede deducir lo deja como
-   `[pendiente: …]` o `[DUDA: … — responde: persona]`. **No inventa decisiones de negocio.**
+1. Analiza el repositorio: estructura, scripts, pruebas, integración continua, base de datos e
+   interfaz.
+2. Presenta un **panorama** breve: propósito, stack detectado, documentación existente y faltante.
+3. Propone la lista de documentos y espera la aprobación.
+4. Escribe con datos reales (comandos, rutas, entornos). Lo que no puede deducir queda como
+   `[pendiente: …]` o `[DUDA: … — responde: persona]`. **No define decisiones de negocio.**
 
-Si el proyecto ya tenía documentos, los **fusiona**: agrega lo que falta respetando su formato y te
-avisa de lo que contradice.
+Si el proyecto ya tiene documentos, los **fusiona**: agrega lo que falta respetando su formato e
+informa de las contradicciones.
 
 ## `nuevo`
 
-Para un proyecto vacío. Hace todas las preguntas en un solo mensaje (qué hace, stack, dónde se
-despliega, si tiene interfaz, si trabajas en equipo) y deja las plantillas base. Además te propone
-la configuración recomendada del stack, por ejemplo un `pnpm-workspace.yaml` endurecido en Node o
-un `deny.toml` en Rust. Solo la aplica si aceptas o si tus [reglas personales](reglas-personales.md)
-la hacen obligatoria. No instala dependencias.
+Para un proyecto vacío. Formula todas las preguntas en un solo mensaje (propósito, stack, destino
+de despliegue, existencia de interfaz, trabajo individual o en equipo) y crea las plantillas base.
+Además propone la configuración recomendada del stack, por ejemplo un `pnpm-workspace.yaml`
+endurecido en Node o un `deny.toml` en Rust. Solo la aplica si se acepta o si las
+[reglas personales](reglas-personales.md) la hacen obligatoria. No instala dependencias.
 
 ## `spec <tema>`
 
-Crea la siguiente spec con un ID que nunca se reutiliza:
+Crea la siguiente spec con un ID que no se reutiliza:
 
 ```
 /playbook spec exportar-reuniones
 → docs/specs/0007-exportar-reuniones/spec.md   (SPEC-0007, estado: borrador)
 ```
 
-Después se pide por su ID: «implementar SPEC-0007». Detalle completo en [Specs](specs.md).
+A partir de ese momento, la tarea se solicita por su ID: «implementar SPEC-0007». El detalle
+completo está en [Specs](specs.md).
 
 ## `aprender <lección>`
 
-Convierte un fallo en una regla para no repetirlo. La skill decide dónde va con una sola pregunta:
-*¿aplicaría tal cual en otro proyecto, con otra tecnología y otro dominio?*
+Convierte un fallo en una regla para evitar que se repita. La ubicación se decide con una pregunta:
+*¿aplicaría sin cambios en otro proyecto, con otra tecnología y otro dominio?*
 
 ```mermaid
 flowchart LR
     L[Lección] --> Q{¿De qué depende?}
     Q -->|De nada: es general| NU[Núcleo<br/>catálogo de la skill]
     Q -->|De una tecnología| ST[Módulo de stack]
-    Q -->|Del proveedor| IN[Módulo de infra]
+    Q -->|Del proveedor| IN[Módulo de infraestructura]
     Q -->|De la persona| PE[Perfil personal]
     Q -->|Del dominio| PR[Solo el proyecto]
 ```
 
-Cada regla se escribe igual: **Regla / Por qué / Cómo comprobarla**. Si es general, además de
-quedar en el proyecto se propone a la skill. Más en [Mejorar la skill](contribuir.md).
+Cada regla sigue el formato **Regla / Por qué / Cómo comprobarla**. Si es general, además de
+registrarse en el proyecto se propone a la skill. Más información en
+[Mejorar la skill](contribuir.md).
 
 ## `actualizar`
 
 Compara los documentos del proyecto con la versión actual de la skill, segmento por segmento, y
-separa tres cosas: reglas nuevas que aplican, cambios de redacción y adaptaciones que el proyecto
-hizo a propósito (esas no se tocan). Propone el cambio y espera aprobación.
+distingue tres casos: reglas nuevas que aplican, cambios de redacción y adaptaciones intencionales
+del proyecto (estas no se modifican). Propone el cambio y espera la aprobación.
 
 ## `personal`
 
-Copia tus reglas estrictas a `docs/personal/`, detecta tus subagentes y los referencia donde
-corresponde, y comprueba que nada de eso entre a git. Ver [Reglas personales y subagentes](reglas-personales.md).
+Copia el perfil de reglas estrictas a `docs/personal/`, detecta los subagentes de la persona, los
+referencia donde corresponde y comprueba que ninguno de esos archivos entre en git. Ver
+[Reglas personales y subagentes](reglas-personales.md).
 
 ## `estado`
 
-Un informe rápido: qué documentos del playbook tiene el proyecto, cuáles faltan y cuáles quedaron
-atrás respecto a la skill. No cambia nada.
+Informe breve: qué documentos del playbook tiene el proyecto, cuáles faltan y cuáles están
+desactualizados respecto de la skill. No modifica nada.
 
-## Lo que la skill nunca hace
+## Lo que la skill no hace
 
-- Commits, instalar dependencias, desplegar o tocar el código de la aplicación.
-- Decidir cuestiones de producto.
-- Subir algo fuera del proyecto.
+- Commits, instalación de dependencias, despliegues ni cambios en el código de la aplicación.
+- Decisiones de producto.
+- Envío de información fuera del proyecto.

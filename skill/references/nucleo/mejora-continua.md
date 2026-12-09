@@ -39,7 +39,7 @@ catálogo general.
 ## Cómo llega al repositorio del playbook
 
 - **Instalación global con enlace** (la recomendada): la skill instalada **es** la carpeta del
-  repositorio. Editar el catálogo desde cualquier proyecto deja el cambio pendiente en el repo del
+  repositorio. Editar el catálogo desde cualquier proyecto deja el cambio pendiente en el repositorio del
   playbook; la persona lo revisa con `git diff` y lo confirma. El agente avisa en qué archivo quedó
   y no hace el commit.
 - **Instalación copiada** (por proyecto, o global sin enlace): la skill no puede escribir en el

@@ -1,27 +1,27 @@
-# Playbook de trabajo con agentes
+# Agents Playbook
 
-Una skill (`playbook`) que deja cualquier proyecto con **sus reglas y su documentación escritas
-para agentes de IA**: Claude Code, Codex, Gemini CLI, OpenCode y cualquier otro compatible con
-`SKILL.md`. También las mantiene al día con lo que se aprende en cada proyecto.
+Skill (`playbook`) que establece en un proyecto **las reglas y la documentación necesarias para
+trabajar con agentes de IA**: Claude Code, Codex, Gemini CLI, OpenCode y cualquier otro compatible
+con `SKILL.md`. Además, mantiene esas reglas actualizadas con lo que se aprende en cada proyecto.
 
-Los agentes trabajan mejor cuando el proyecto les dice cómo se hacen las cosas: qué comandos usar,
-qué no se toca, cómo se especifica una tarea y qué errores ya se cometieron. Esta skill escribe eso
-por ti a partir de lo que encuentra en el repo, y lo deja **dentro del proyecto**, para que funcione
-aunque nadie más la tenga instalada.
+Los agentes obtienen mejores resultados cuando el proyecto documenta cómo se trabaja: qué comandos
+se usan, qué no se modifica, cómo se especifica una tarea y qué errores ya se cometieron. La skill
+redacta esa documentación a partir del repositorio y la guarda **dentro del proyecto**, de modo que
+funciona aunque nadie más la tenga instalada.
 
 ![Estructura de la skill y lo que deja en un proyecto](docs/img/estructura.svg)
 
-## En una frase por parte
+## Componentes
 
-- **Núcleo:** lo que vale para cualquier proyecto (forma de trabajar, specs, pruebas, seguridad,
+- **Núcleo:** lo aplicable a cualquier proyecto (forma de trabajo, specs, pruebas, seguridad,
   despliegue, lecciones aprendidas). Se aplica siempre.
-- **Stacks e infra:** módulos que se suman solo si el proyecto usa esa tecnología (Node, React,
-  Rust…) o ese proveedor (Cloudflare, Vercel…).
-- **Personal:** tus reglas estrictas y tus subagentes, en `docs/personal/`, fuera de git.
-- **Precedencia:** si dos reglas chocan, manda el proyecto, después lo personal y al final el
-  estándar.
+- **Stacks e infraestructura:** módulos que se incorporan solo si el proyecto usa esa tecnología
+  (Node, React, Rust…) o ese proveedor (Cloudflare, Vercel…).
+- **Personal:** reglas estrictas y subagentes de cada persona, en `docs/personal/`, fuera de git.
+- **Precedencia:** ante un conflicto entre reglas, prevalece el proyecto, luego lo personal y por
+  último el estándar.
 
-## Empezar
+## Inicio
 
 ```bash
 git clone https://github.com/Juan-David-Molina-Ruano/agents-playbook.git
@@ -29,48 +29,48 @@ cd agents-playbook
 node install.mjs
 ```
 
-![Cómo se instala](docs/img/instalacion.svg)
+![Proceso de instalación](docs/img/instalacion.svg)
 
-Después, en tu proyecto: `/playbook init` si ya tiene código, o `/playbook nuevo` si está vacío.
-Las opciones de instalación, cómo comprobarla y cómo actualizarla están en
+A continuación, en el proyecto: `/playbook init` si ya tiene código, o `/playbook nuevo` si está
+vacío. Las opciones de instalación, la verificación y la actualización se describen en
 **[Primeros pasos](docs/primeros-pasos.md)**.
 
-## Cómo se trabaja
+## Flujo de trabajo
 
 ![Ciclo de trabajo](docs/img/flujo.svg)
 
-| Comando | Para qué |
+| Comando | Propósito |
 | --- | --- |
-| `/playbook init` | Proyecto con código: lo lee y escribe la documentación inicial |
-| `/playbook nuevo` | Proyecto vacío: deja el setup base |
+| `/playbook init` | Proyecto con código: lo analiza y redacta la documentación inicial |
+| `/playbook nuevo` | Proyecto vacío: crea la configuración base |
 | `/playbook spec <tema>` | Crea una spec con su ID (`SPEC-NNNN`) |
 | `/playbook aprender <lección>` | Convierte un fallo en una regla |
-| `/playbook actualizar` | Trae lo nuevo de la skill sin pisar lo propio |
-| `/playbook personal` | Tus reglas y subagentes, fuera de git |
-| `/playbook estado` | Qué tiene el proyecto y qué falta |
+| `/playbook actualizar` | Incorpora las novedades de la skill sin sobrescribir lo propio |
+| `/playbook personal` | Reglas personales y subagentes, fuera de git |
+| `/playbook estado` | Documentos presentes y faltantes en el proyecto |
 
-Nada se escribe sin que apruebes el plan, y la skill nunca hace commits, instala dependencias ni
-despliega.
+No se escribe ningún archivo sin la aprobación previa del plan. La skill no hace commits, no
+instala dependencias y no despliega.
 
 ## Documentación
 
-| Guía | Qué vas a encontrar |
+| Guía | Contenido |
 | --- | --- |
 | [Primeros pasos](docs/primeros-pasos.md) | Requisitos, instalación global o por proyecto, primer uso |
-| [Comandos](docs/comandos.md) | Cada subcomando, cuándo usarlo y qué produce |
-| [Cómo funciona](docs/como-funciona.md) | Segmentos, capas de reglas y qué queda en tu proyecto |
-| [Specs](docs/specs.md) | IDs, metadata YAML y ciclo de vida de una spec |
+| [Comandos](docs/comandos.md) | Cada subcomando, cuándo se usa y qué produce |
+| [Cómo funciona](docs/como-funciona.md) | Segmentos, capas de reglas y estructura resultante en el proyecto |
+| [Specs](docs/specs.md) | IDs, metadatos YAML y ciclo de vida de una spec |
 | [Reglas personales y subagentes](docs/reglas-personales.md) | La carpeta `docs/personal/` y dónde se referencia cada subagente |
-| [Memoria con Engram](docs/engram.md) | Qué es, por qué se recomienda y qué pasa si no lo tienes |
-| [Mejorar la skill](docs/contribuir.md) | De un fallo a una regla, y cómo sumar un stack o un proveedor |
+| [Memoria con Engram](docs/engram.md) | Qué es, por qué se recomienda y cómo se trabaja sin ella |
+| [Mejorar la skill](docs/contribuir.md) | De un fallo a una regla, y cómo agregar un stack o un proveedor |
 
 ## Requisitos
 
-Node 18 o superior, solo para el instalador (un archivo sin dependencias). El resto son archivos
-Markdown.
+Node 18 o superior, únicamente para el instalador (un archivo sin dependencias). El resto del
+contenido son archivos Markdown.
 
 ## Licencia
 
-[GPL-3.0](LICENSE): puedes usarla, copiarla, modificarla y compartirla libremente. Si distribuyes
-una versión modificada, debe seguir abierta y bajo la misma licencia. Los aportes por pull request
-se aceptan bajo GPL-3.0.
+[GPL-3.0](LICENSE): permite usar, copiar, modificar y distribuir el contenido libremente. Toda
+versión modificada que se distribuya debe mantenerse abierta y bajo la misma licencia. Las
+contribuciones mediante pull request se aceptan bajo GPL-3.0.

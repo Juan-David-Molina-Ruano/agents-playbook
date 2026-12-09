@@ -21,7 +21,7 @@ indica a qué proveedor pertenece cada paso. Cambiar de proveedor reemplaza el m
 
 1. **Un runbook por entorno** en `docs/deploy/<entorno>-deploy-runbook.md` (plantilla
    `assets/deploy/runbook.md`), con esta forma: Objetivo → Recursos → Preflight (identidad del
-   CLI, migraciones pendientes, estado del repo, compilación) → Respaldo obligatorio (si hay una
+   CLI, migraciones pendientes, estado del repositorio, compilación) → Respaldo obligatorio (si hay una
    base real en ese entorno) → Validación en seco → Despliegue → Verificación posterior → Notas →
    Registro de despliegues.
 2. **Paso «Comparativa dev vs prod»** en el preflight **solo** cuando dev y prod son cuentas del

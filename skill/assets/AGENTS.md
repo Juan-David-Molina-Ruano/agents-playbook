@@ -23,15 +23,15 @@ rompen» (más abajo) lo detiene.
   este proyecto.
 - [`memoria.md`](docs/estandar/memoria.md): memoria persistente entre sesiones (Engram), recomendada
   y no obligatoria. Al empezar, comprobar si está disponible: si sí, usarla según ese documento; si
-  no, decirlo una vez y seguir con la documentación del repo.
+  no, decirlo una vez y seguir con la documentación del repositorio.
 
 <!-- Si aplican, agregar: docs/estandar/sdd.md (cómo se escriben las specs) y docs/estandar/pruebas.md -->
 
 ## Reglas personales
 
-Lo que depende del setup de cada persona (si delega en subagentes y en cuáles, qué acciones se
+Lo que depende de la configuración de cada persona (si delega en subagentes y en cuáles, qué acciones se
 reserva como commits, despliegues o migraciones, si quiere que se le explique cada comando, el tono,
-cómo prefiere specs y pruebas, qué tan estricta es con las dependencias) **no está en el repo**.
+cómo prefiere specs y pruebas, qué tan estricta es con las dependencias) **no está en el repositorio**.
 
 Cada persona deja sus `.md` en `docs/personal/` (ver su [README](docs/personal/README.md); el resto
 de la carpeta no se versiona). **Si hay archivos ahí, leerlos además de este; si no, trabajar con
@@ -70,9 +70,9 @@ verificado; lo demás como `[pendiente: …]`.]
 
 ## Subagentes del proyecto
 
-[Solo si el proyecto tiene subagentes dedicados versionados en el repo (`.claude/agents/`,
+[Solo si el proyecto tiene subagentes dedicados versionados en el repositorio (`.claude/agents/`,
 `.codex/agents/`…): nombre, ruta y cuándo se les delega. Los subagentes generales de cada persona
-no van acá: van en `docs/personal/agentes.md`. Si no hay, borrar esta sección.]
+no van aquí: van en `docs/personal/agentes.md`. Si no hay, borrar esta sección.]
 
 ## Despliegue
 
@@ -84,7 +84,7 @@ no inventa comandos. Si el proyecto es solo local, cómo se compila e instala.]
 
 Valen para cualquier persona y cualquier agente, aunque sus reglas personales sean más flexibles:
 
-- Los secretos van en `.env` (o el mecanismo del proyecto), nunca en el repo; `.env.example` lleva
+- Los secretos van en `.env` (o el mecanismo del proyecto), nunca en el repositorio; `.env.example` lleva
   solo los nombres.
 - [Cuentas o servicios productivos: qué operaciones están permitidas y cuáles no.]
 - [Otras reglas del proyecto que detienen el trabajo.]

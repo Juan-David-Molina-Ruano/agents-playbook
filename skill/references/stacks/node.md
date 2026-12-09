@@ -16,7 +16,7 @@ ese gestor. Las recomendaciones de abajo se ofrecen, no se imponen.
 
 ### Por qué pnpm
 
-Permite bloquear versiones recién publicadas, exigir que no baje la confianza de un paquete,
+Permite bloquear versiones publicadas recientemente, exigir que no baje la confianza de un paquete,
 rechazar subdependencias desde git o URL y aprobar uno por uno los scripts de instalación. Con npm
 se puede acercar (lockfile, `npm ci`, `npm audit`, `ignore-scripts`), pero sin varios de esos
 controles.

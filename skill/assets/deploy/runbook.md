@@ -6,7 +6,7 @@
 ## Objetivo
 
 Desplegar `[proyecto]` al entorno `[entorno]` de forma manual y segura, con respaldo y validación
-en seco antes de tocar nada real.
+en seco antes de modificar el entorno real.
 
 ## Recursos
 
@@ -39,7 +39,7 @@ Si hay pendientes, anotarlas: se aplican después del respaldo.
 
 ### 3. Respaldo obligatorio de la base
 
-Siempre, haya o no migraciones, antes de tocar el entorno:
+Siempre, haya o no migraciones, antes de modificar el entorno:
 
 ```bash
 [comando de exportación] > backups/[entorno]-AAAAMMDD-HHMM.[ext]
@@ -48,7 +48,7 @@ Siempre, haya o no migraciones, antes de tocar el entorno:
 Verificar que el archivo existe y tiene contenido. `backups/` está en `.gitignore`. Anotar el
 respaldo en el registro de abajo.
 
-Si había migraciones pendientes, aplicarlas recién ahora:
+Si había migraciones pendientes, aplicarlas en este punto:
 
 ```bash
 [comando para aplicar migraciones]

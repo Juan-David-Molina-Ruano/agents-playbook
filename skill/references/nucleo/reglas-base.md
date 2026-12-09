@@ -12,7 +12,7 @@ implementa. Son pautas, no frenos; no reemplazan el criterio de quien desarrolla
   con el código y la documentación del proyecto, consultar la **documentación oficial
   actualizada** (por ejemplo, con una herramienta de documentación) en vez de asumir por
   memoria: puede estar desactualizada respecto de la versión instalada.
-- **No instalar una dependencia "por las dudas" ni para dejarla lista a futuro.** Se
+- **No instalar una dependencia de forma preventiva ni para dejarla lista a futuro.** Se
   instala solo lo que la tarea actual usa, y se integra en esa misma tarea.
 
 ## Implementación
@@ -29,6 +29,6 @@ implementa. Son pautas, no frenos; no reemplazan el criterio de quien desarrolla
   o configuración administrables; no se hardcodean en un componente.
 - Todo endpoint o entrada nueva que reciba datos **valida** lo que recibe, con el
   mecanismo que ya use el proyecto, antes de escribir.
-- Verificar con el código real, no a ojo: al hacer que una pantalla se parezca a otra,
+- Verificar con el código real, no por estimación visual: al hacer que una pantalla se parezca a otra,
   leer los puntos de corte, alturas y condiciones de la original.
 - Las estimaciones son rangos orientativos, sujetos a datos, diseño, revisión y validación.

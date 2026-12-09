@@ -2,11 +2,11 @@
 
 [← Volver al inicio](../README.md)
 
-En cinco minutos la skill queda instalada y tu primer proyecto con sus reglas escritas.
+Esta guía describe cómo instalar la skill y aplicarla por primera vez a un proyecto.
 
 ```mermaid
 flowchart LR
-    A[Clonar el repo] --> B[node install.mjs]
+    A[Clonar el repositorio] --> B[node install.mjs]
     B --> C{¿Dónde?}
     C -->|Global| D[Enlace en ~/.claude/skills<br/>y ~/.agents/skills]
     C -->|Un proyecto| E[Copia en .claude/skills<br/>o .agents/skills]
@@ -17,12 +17,12 @@ flowchart LR
 
 ## 1. Requisitos
 
-- **Node 18 o superior**, solo para correr el instalador. No descarga paquetes: es un único archivo
-  sin dependencias.
-- Un agente que lea skills con formato `SKILL.md`: Claude Code, Codex, Gemini CLI, OpenCode u otro
-  compatible con el estándar Agent Skills.
+- **Node 18 o superior**, únicamente para ejecutar el instalador. No descarga paquetes: es un único
+  archivo sin dependencias.
+- Un agente compatible con skills en formato `SKILL.md`: Claude Code, Codex, Gemini CLI, OpenCode u
+  otro que siga el estándar Agent Skills.
 
-## 2. Instalar
+## 2. Instalación
 
 ```bash
 git clone https://github.com/Juan-David-Molina-Ruano/agents-playbook.git
@@ -30,79 +30,84 @@ cd agents-playbook
 node install.mjs
 ```
 
-Sin argumentos, el instalador pregunta qué hacer. Si ya sabes lo que quieres, pásalo directo:
+Sin argumentos, el instalador solicita las opciones de forma interactiva. También admite las
+opciones directamente:
 
 ```bash
-# Global y enlazada al repo (recomendado)
+# Global y enlazada al repositorio (recomendado)
 node install.mjs install --scope global --mode link --yes
 
 # Solo en un proyecto, como copia
 node install.mjs install --scope project --project ../mi-proyecto --mode copy --yes
 ```
 
-### ¿Global o por proyecto?
+### Instalación global o por proyecto
 
 | | Global (enlace) | Proyecto (copia) |
 | --- | --- | --- |
-| Disponible en | Todos tus proyectos | Solo ese proyecto |
-| Se actualiza | Sola, con `git pull` en este repo | Volviendo a instalar |
-| Viaja con el repo del proyecto | No | Sí |
-| Ideal para | Tu equipo personal | Un equipo que comparte el repo |
+| Disponible en | Todos los proyectos del usuario | Solo ese proyecto |
+| Actualización | Automática, con `git pull` en este repositorio | Reinstalando |
+| Se versiona con el proyecto | No | Sí |
+| Uso recomendado | Entorno de trabajo individual | Equipo que comparte el repositorio |
 
-El **enlace** apunta a la carpeta `skill/` de este repo; en Windows es una *junction*, que no pide
-permisos de administrador. La **copia** deja un `.playbook-install.json` con la versión y la fecha.
+El **enlace** apunta a la carpeta `skill/` de este repositorio; en Windows se crea como *junction*,
+que no requiere permisos de administrador. La **copia** incluye un archivo `.playbook-install.json`
+con la versión y la fecha de instalación.
 
-### ¿Para qué agentes?
+### Agentes de destino
 
-`--agents` elige los destinos (por defecto, los dos):
+La opción `--agents` define los destinos (por defecto, ambos):
 
-| Valor | Global | Proyecto | Lo leen |
+| Valor | Global | Proyecto | Agentes que la leen |
 | --- | --- | --- | --- |
 | `claude` | `~/.claude/skills/` | `.claude/skills/` | Claude Code (y OpenCode, por compatibilidad) |
 | `agents` | `~/.agents/skills/` | `.agents/skills/` | Codex, Gemini CLI, OpenCode y otros |
 
 > [!NOTE]
-> Si en el destino ya había algo con el mismo nombre, el instalador lo mueve a
-> `~/.agents-playbook/backups/<fecha>/`. Nunca borra nada. Con `--dry-run` muestra lo que haría
-> sin tocar el disco.
+> Si en el destino existe un elemento con el mismo nombre, el instalador lo traslada a
+> `~/.agents-playbook/backups/<fecha>/`. No elimina ningún archivo. Con `--dry-run` muestra las
+> acciones previstas sin modificar el disco.
 
-## 3. Comprobar
+## 3. Verificación
 
 ```bash
 node install.mjs status
 ```
 
-Lista cada destino y si la skill está enlazada, copiada o ausente. Después, en el agente, la skill
-debe aparecer como `playbook` en la lista de skills disponibles.
+El comando indica, para cada destino, si la skill está enlazada, copiada o ausente. En el agente,
+la skill debe figurar como `playbook` en la lista de skills disponibles.
 
 ## 4. Primer uso
 
-Abre tu proyecto con el agente y elige según el caso:
+Con el proyecto abierto en el agente, el subcomando depende del estado del proyecto:
 
 ```mermaid
 flowchart TD
     Q{¿El proyecto<br/>ya tiene código?}
     Q -->|Sí| I["/playbook init"]
     Q -->|No, está vacío| N["/playbook nuevo"]
-    I --> R1[Lee el repo, arma un panorama<br/>y escribe lo observado]
-    N --> R2[Pregunta lo mínimo<br/>y deja las plantillas base]
+    I --> R1[Lee el repositorio, elabora un panorama<br/>y documenta lo observado]
+    N --> R2[Solicita los datos mínimos<br/>y crea las plantillas base]
     R1 --> P["/playbook personal<br/>(opcional)"]
     R2 --> P
 ```
 
-- **`init`** lee lo que ya existe (manifiestos, configuración, estructura) y documenta lo que
-  observa. Lo que no puede deducir lo marca como duda en vez de inventarlo.
-- **`nuevo`** pregunta stack, infraestructura y propósito, y deja el esqueleto listo para llenar.
-- **`personal`** es opcional: copia tus reglas estrictas a `docs/personal/`, que no se versiona.
+- **`init`** analiza lo existente (manifiestos, configuración, estructura) y documenta lo observado.
+  Lo que no puede deducir queda marcado como duda; no se completa con suposiciones.
+- **`nuevo`** solicita el stack, la infraestructura y el propósito, y crea la estructura base para
+  completar.
+- **`personal`** es opcional: copia el perfil de reglas estrictas a `docs/personal/`, carpeta que no
+  se versiona.
 
-En agentes sin comandos de barra, pídelo por nombre: «usa la skill playbook para hacer init».
+En agentes sin comandos de barra, la skill se invoca por su nombre, por ejemplo: «usar la skill
+playbook para ejecutar init».
 
-Sigue con [Comandos](comandos.md) para ver cada subcomando en detalle.
+El detalle de cada subcomando está en [Comandos](comandos.md).
 
-## Actualizar y desinstalar
+## Actualización y desinstalación
 
 ```bash
-git pull                                       # instalación global enlazada: listo
+git pull                                       # instalación global enlazada: no requiere más pasos
 node install.mjs install --scope project ...   # instalación por copia: reinstalar
-node install.mjs uninstall --scope global      # quita solo lo que instaló este script
+node install.mjs uninstall --scope global      # elimina solo lo instalado por este script
 ```

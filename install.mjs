@@ -7,11 +7,11 @@
 //   node install.mjs uninstall [opciones] quitarla (solo lo que instaló este script)
 //
 // Opciones:
-//   --scope global|project   global: en tu carpeta de usuario; project: dentro de un proyecto
+//   --scope global|project   global: en la carpeta del usuario; project: dentro de un proyecto
 //   --project <ruta>         proyecto destino (por defecto, la carpeta actual)
 //   --agents a,b             claude, agents (por defecto: ambos)
-//   --mode link|copy         link: enlace al repo (mejora continua); copy: copia fija
-//   --replace-legacy         mover a respaldo la skill vieja "playbook-docs" (solo global)
+//   --mode link|copy         link: enlace al repositorio (mejora continua); copy: copia fija
+//   --replace-legacy         trasladar a respaldo la skill anterior "playbook-docs" (solo global)
 //   --yes                    no preguntar; usar las opciones dadas
 //   --dry-run                mostrar qué haría, sin tocar nada
 
@@ -135,7 +135,7 @@ function describe(state) {
     case "none":
       return "no instalada";
     case "our-link":
-      return "instalada (enlace a este repo)";
+      return "instalada (enlace a este repositorio)";
     case "our-copy":
       return `instalada (copia, versión ${state.info.version ?? "?"}, ${state.info.date ?? "?"})`;
     case "foreign-link":
@@ -205,7 +205,7 @@ function resolveTargets(agentIds, scope, projectDir) {
 // ---------- comandos ----------
 
 function install({ scope, projectDir, agentIds, mode, replaceLegacy, dryRun }) {
-  if (!fs.existsSync(path.join(SKILL_SRC, "SKILL.md"))) fail(`No encuentro ${path.join(SKILL_SRC, "SKILL.md")}`);
+  if (!fs.existsSync(path.join(SKILL_SRC, "SKILL.md"))) fail(`No se encuentra ${path.join(SKILL_SRC, "SKILL.md")}`);
   const prefix = dryRun ? "[simulación] " : "";
   const results = [];
 
@@ -219,7 +219,7 @@ function install({ scope, projectDir, agentIds, mode, replaceLegacy, dryRun }) {
     }
     if (state.kind !== "none") {
       const saved = backup(dest, dryRun);
-      results.push(`↺ ${prefix}respaldo de lo anterior (${describe(state)}) en ${saved}`);
+      results.push(`↺ ${prefix}respaldo del contenido anterior (${describe(state)}) en ${saved}`);
     }
     if (!dryRun) {
       fs.mkdirSync(path.dirname(dest), { recursive: true });
@@ -236,7 +236,7 @@ function install({ scope, projectDir, agentIds, mode, replaceLegacy, dryRun }) {
         createCopy(dest, scope);
       }
     }
-    results.push(`✔ ${prefix}${label}: ${mode === "link" ? "enlazada al repo" : "copiada"}`);
+    results.push(`✔ ${prefix}${label}: ${mode === "link" ? "enlazada al repositorio" : "copiada"}`);
   }
 
   if (scope === "global" && replaceLegacy) {
@@ -244,7 +244,7 @@ function install({ scope, projectDir, agentIds, mode, replaceLegacy, dryRun }) {
       const legacy = path.join(AGENTS.claude.global(), name);
       if (lstatOrNull(legacy)) {
         const saved = backup(legacy, dryRun);
-        results.push(`↺ ${prefix}skill vieja "${name}" movida a respaldo: ${saved}`);
+        results.push(`↺ ${prefix}skill anterior "${name}" trasladada a respaldo: ${saved}`);
       }
     }
   }
@@ -253,7 +253,7 @@ function install({ scope, projectDir, agentIds, mode, replaceLegacy, dryRun }) {
   console.log(`\nRespaldos: ${BACKUP_ROOT}`);
   if (scope === "project") {
     console.log(
-      "\nSiguiente paso: abrir el proyecto con el agente y correr /playbook init (proyecto con código)\n" +
+      "\nSiguiente paso: abrir el proyecto con el agente y ejecutar /playbook init (proyecto con código)\n" +
         "o /playbook nuevo (proyecto vacío). Si la copia de la skill debe versionarse con el proyecto,\n" +
         "confirmarla con git; si no, agregar su carpeta al .gitignore.",
     );
@@ -271,7 +271,7 @@ function status({ scope, projectDir }) {
     }
   }
   const legacy = LEGACY_SKILLS.map((n) => path.join(AGENTS.claude.global(), n)).filter((p) => lstatOrNull(p));
-  if (legacy.length) console.log(`\nSkill vieja todavía presente: ${legacy.join(", ")} (usar --replace-legacy)`);
+  if (legacy.length) console.log(`\nSkill anterior todavía presente: ${legacy.join(", ")} (usar --replace-legacy)`);
 }
 
 function uninstall({ scope, projectDir, agentIds, dryRun }) {
@@ -280,14 +280,14 @@ function uninstall({ scope, projectDir, agentIds, dryRun }) {
     const state = inspect(dest);
     if (state.kind === "our-link") {
       if (!dryRun) removeLink(dest);
-      console.log(`✔ ${prefix}${agents.join(", ")}: enlace quitado (${dest})`);
+      console.log(`✔ ${prefix}${agents.join(", ")}: enlace eliminado (${dest})`);
     } else if (state.kind === "our-copy") {
       const saved = backup(dest, dryRun);
-      console.log(`✔ ${prefix}${agents.join(", ")}: copia movida a respaldo (${saved})`);
+      console.log(`✔ ${prefix}${agents.join(", ")}: copia trasladada a respaldo (${saved})`);
     } else if (state.kind === "none") {
       console.log(`= ${agents.join(", ")}: no estaba instalada`);
     } else {
-      console.log(`! ${agents.join(", ")}: ${describe(state)}; no se toca`);
+      console.log(`! ${agents.join(", ")}: ${describe(state)}; no se modifica`);
     }
   }
 }
@@ -309,10 +309,10 @@ async function ask(rl, question, choices, def) {
 async function interactive(base) {
   const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
   try {
-    console.log(`Instalador de la skill "${SKILL_NAME}" (repo: ${REPO_DIR})`);
+    console.log(`Instalador de la skill "${SKILL_NAME}" (repositorio: ${REPO_DIR})`);
     const command = await ask(
       rl,
-      "¿Qué hacer?",
+      "Acción:",
       [
         { label: "Instalar o actualizar", value: "install" },
         { label: "Ver estado", value: "status" },
@@ -322,9 +322,9 @@ async function interactive(base) {
     );
     const scope = await ask(
       rl,
-      "¿Dónde?",
+      "Alcance de la instalación:",
       [
-        { label: "Global: disponible en todos tus proyectos", value: "global" },
+        { label: "Global: disponible en todos los proyectos del usuario", value: "global" },
         { label: "Solo en un proyecto", value: "project" },
       ],
       "global",
@@ -350,10 +350,10 @@ async function interactive(base) {
 
     const mode = await ask(
       rl,
-      "¿Cómo?",
+      "Modo de instalación:",
       [
-        { label: "Enlace al repo: las mejoras se ven en git (recomendado para global)", value: "link" },
-        { label: "Copia fija: no depende de este repo (recomendado para proyecto)", value: "copy" },
+        { label: "Enlace al repositorio: los cambios se revisan en git (recomendado para global)", value: "link" },
+        { label: "Copia fija: no depende de este repositorio (recomendado para proyecto)", value: "copy" },
       ],
       scope === "global" ? "link" : "copy",
     );
@@ -362,7 +362,7 @@ async function interactive(base) {
       replaceLegacy =
         (await ask(
           rl,
-          `Encontré la skill vieja "${LEGACY_SKILLS.join(", ")}". ¿La muevo a respaldo para que no compita con la nueva?`,
+          `Se encontró la skill anterior "${LEGACY_SKILLS.join(", ")}". ¿Trasladarla a respaldo para evitar conflictos con la nueva?`,
           [
             { label: "Sí", value: "si" },
             { label: "No", value: "no" },
@@ -373,7 +373,7 @@ async function interactive(base) {
     const targets = resolveTargets(agentIds, scope, projectDir);
     console.log(`\nSe va a ${mode === "link" ? "enlazar" : "copiar"} la skill en:\n${targets.map((t) => "  " + t.dest).join("\n")}`);
     const ok = await ask(rl, "¿Continuar?", [{ label: "Sí", value: "si" }, { label: "No", value: "no" }], "si");
-    if (ok !== "si") return console.log("Cancelado; no se tocó nada.");
+    if (ok !== "si") return console.log("Operación cancelada; no se realizaron cambios.");
     install({ scope, projectDir, agentIds, mode, replaceLegacy, dryRun: base.dryRun });
   } finally {
     rl.close();
@@ -384,7 +384,7 @@ async function interactive(base) {
 
 const { command, flags } = parseArgs(process.argv.slice(2));
 const [major] = process.versions.node.split(".").map(Number);
-if (major < 18) fail(`Hace falta Node 18 o superior (versión actual: ${process.versions.node}).`);
+if (major < 18) fail(`Se requiere Node 18 o superior (versión actual: ${process.versions.node}).`);
 
 const base = {
   scope: flags.scope,

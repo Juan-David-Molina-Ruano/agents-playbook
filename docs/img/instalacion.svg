@@ -21,14 +21,14 @@
   <!-- Global -->
   <rect x="358" y="62" width="300" height="88" rx="12" fill="#EEF2FF" stroke="#4F46E5"/>
   <text x="378" y="90" font-size="14" font-weight="700" fill="#3730A3">Global · enlace</text>
-  <text x="378" y="114" font-size="12.5" fill="#374151">Disponible en todos tus proyectos.</text>
-  <text x="378" y="132" font-size="12.5" fill="#374151">Las mejoras se ven con git diff.</text>
+  <text x="378" y="114" font-size="12.5" fill="#374151">Disponible en todos los proyectos.</text>
+  <text x="378" y="132" font-size="12.5" fill="#374151">Los cambios se revisan con git diff.</text>
 
   <!-- Proyecto -->
   <rect x="358" y="182" width="300" height="88" rx="12" fill="#F0FDFA" stroke="#0D9488"/>
   <text x="378" y="210" font-size="14" font-weight="700" fill="#115E59">Proyecto · copia</text>
-  <text x="378" y="234" font-size="12.5" fill="#374151">Viaja con el repo del proyecto,</text>
-  <text x="378" y="252" font-size="12.5" fill="#374151">sin depender de tu equipo.</text>
+  <text x="378" y="234" font-size="12.5" fill="#374151">Se versiona con el proyecto,</text>
+  <text x="378" y="252" font-size="12.5" fill="#374151">sin depender del equipo local.</text>
 
   <line x1="666" y1="166" x2="702" y2="166" stroke="#6B7280" stroke-width="2" marker-end="url(#i)"/>
 
@@ -43,5 +43,5 @@
   <text x="726" y="226" font-size="12.5" fill="#374151">Estándar Agent Skills:</text>
   <text x="726" y="244" font-size="12.5" fill="#374151">Codex · Gemini CLI · OpenCode</text>
 
-  <text x="40" y="298" font-size="12.5" fill="#6B7280">Lo que ya existía en el destino se mueve a ~/.agents-playbook/backups. Nunca se borra.</text>
+  <text x="40" y="298" font-size="12.5" fill="#6B7280">Lo que ya existía en el destino se traslada a ~/.agents-playbook/backups. No se elimina nada.</text>
 </svg>

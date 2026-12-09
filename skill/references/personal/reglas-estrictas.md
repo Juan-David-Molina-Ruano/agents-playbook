@@ -4,7 +4,7 @@ Reglas que dependen de cómo trabaja la persona con sus agentes. Suman restricci
 estándar; nunca aflojan las «Reglas que no se rompen» del `AGENTS.md`.
 
 - Antes de ejecutar un comando, explicar en una frase qué hace, si solo lee o si modifica algo, y
-  recién después correrlo. Vale también para los de solo lectura.
+  solo después ejecutarlo. Vale también para los de solo lectura.
 - Confirmar cambios (`commit`) solo cuando la persona lo pide.
 - Si al implementar aparece algo que la spec no define o que admite más de una lectura (una regla
   de negocio, un texto, un caso borde, un dato), detenerse y preguntarle a la persona antes de seguir.

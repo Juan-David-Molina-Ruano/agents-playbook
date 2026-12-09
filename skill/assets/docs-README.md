@@ -14,7 +14,7 @@ Leer solo esta carpeta para el trabajo en curso.
 ## Requerimientos cerrados (no releer)
 
 Estos requerimientos están **completados**. No hace falta leerlos para trabajar en lo
-vigente. Consultarlos solo si una tarea toca directamente ese módulo, y entonces
+vigente. Consultarlos solo si una tarea afecta directamente a ese módulo, y entonces
 preferir el código y las migraciones como fuente de verdad.
 
 | Carpeta | Tema |
