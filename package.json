@@ -1,0 +1,17 @@
+{
+  "name": "agents-playbook",
+  "private": true,
+  "type": "module",
+  "description": "Instalador de la skill playbook. Se ejecuta con node install.ts, sin dependencias.",
+  "license": "GPL-3.0-only",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.0",
+    "typescript": "^5.9.0"
+  }
+}

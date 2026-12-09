@@ -1,10 +1,13 @@
 #!/usr/bin/env node
-// Instalador de la skill "playbook". Sin dependencias: solo módulos de Node (>= 18).
+// Instalador de la skill "playbook". Sin dependencias: solo módulos de Node (>= 22.18).
+// Node ejecuta este archivo directamente, eliminando los tipos; no requiere compilación.
+// Por eso solo se usa sintaxis de TypeScript borrable (sin enum, namespace ni propiedades de
+// parámetro). La verificación de tipos es opcional: npm install && npm run check.
 //
-//   node install.mjs                      modo interactivo
-//   node install.mjs install [opciones]   instalar sin preguntas (con --yes)
-//   node install.mjs status  [opciones]   ver dónde está instalada
-//   node install.mjs uninstall [opciones] quitarla (solo lo que instaló este script)
+//   node install.ts                      modo interactivo
+//   node install.ts install [opciones]   instalar sin preguntas (con --yes)
+//   node install.ts status  [opciones]   ver dónde está instalada
+//   node install.ts uninstall [opciones] quitarla (solo lo que instaló este script)
 //
 // Opciones:
 //   --scope global|project   global: en la carpeta del usuario; project: dentro de un proyecto
@@ -12,7 +15,7 @@
 //   --agents a,b             claude, agents (por defecto: ambos)
 //   --mode link|copy         link: enlace al repositorio (mejora continua); copy: copia fija
 //   --lang es|en             idioma de lo que redacta la skill (por defecto: el configurado, o es)
-//   --replace-legacy        trasladar a respaldo la skill anterior "playbook-docs" (solo global)
+//   --replace-legacy         trasladar a respaldo la skill anterior "playbook-docs" (solo global)
 //   --yes                    no preguntar; usar las opciones dadas
 //   --dry-run                mostrar qué haría, sin tocar nada
 
@@ -24,6 +27,51 @@ import readline from "node:readline/promises";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
+type Scope = "global" | "project";
+type Mode = "link" | "copy";
+type Lang = "es" | "en";
+type AgentId = "claude" | "agents";
+
+interface AgentDef {
+  label: string;
+  global: () => string;
+  project: (projectDir: string) => string;
+}
+
+interface InstallInfo {
+  skill?: string;
+  version?: string;
+  date?: string;
+  scope?: Scope;
+}
+
+type State =
+  | { kind: "none" }
+  | { kind: "our-link"; target: string | null }
+  | { kind: "foreign-link"; target: string | null }
+  | { kind: "our-copy"; info: InstallInfo }
+  | { kind: "foreign" };
+
+interface Target {
+  dest: string;
+  agents: string[];
+}
+
+interface Options {
+  scope?: Scope;
+  projectDir: string;
+  agentIds: string[];
+  mode?: Mode;
+  replaceLegacy: boolean;
+  lang?: Lang;
+  dryRun: boolean;
+}
+
+interface Choice<T extends string> {
+  label: string;
+  value: T;
+}
+
 const SKILL_NAME = "playbook";
 const LEGACY_SKILLS = ["playbook-docs"];
 const MARKER = ".playbook-install.json";
@@ -34,14 +82,14 @@ const CONFIG_DIR = path.join(HOME, ".agents-playbook");
 const BACKUP_ROOT = path.join(CONFIG_DIR, "backups");
 // Preferencias de la skill para este usuario. La skill lee la clave "idioma" al redactar.
 const CONFIG_PATH = path.join(CONFIG_DIR, "config.yml");
-const LANGS = { es: "Español", en: "English" };
+const LANGS: Record<Lang, string> = { es: "Español", en: "English" };
 
 // Carpetas de skills (verificado en la documentación oficial, 2026-12):
 // - Claude Code lee ~/.claude/skills y .claude/skills.
 // - El estándar Agent Skills usa ~/.agents/skills y .agents/skills: lo leen Codex (su
 //   ~/.codex/skills quedó obsoleta), Gemini CLI (con prioridad sobre .gemini/skills) y OpenCode.
 // Si una herramienta cambia sus rutas, actualizar esta tabla.
-const AGENTS = {
+const AGENTS: Record<AgentId, AgentDef> = {
   claude: {
     label: "Claude Code",
     global: () => path.join(HOME, ".claude", "skills"),
@@ -56,8 +104,16 @@ const AGENTS = {
 
 // ---------- utilidades ----------
 
-function parseArgs(argv) {
-  const opts = { command: null, flags: {} };
+function isAgentId(id: string): id is AgentId {
+  return Object.hasOwn(AGENTS, id);
+}
+
+function isLang(value: string | undefined): value is Lang {
+  return value !== undefined && Object.hasOwn(LANGS, value);
+}
+
+function parseArgs(argv: string[]): { command: string | null; flags: Record<string, string | true> } {
+  const opts: { command: string | null; flags: Record<string, string | true> } = { command: null, flags: {} };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (!a.startsWith("--")) {
@@ -66,17 +122,22 @@ function parseArgs(argv) {
     }
     const key = a.slice(2);
     if (["yes", "dry-run", "replace-legacy"].includes(key)) opts.flags[key] = true;
-    else opts.flags[key] = argv[++i];
+    else opts.flags[key] = argv[++i] ?? "";
   }
   return opts;
 }
 
-function fail(msg) {
+function fail(msg: string): never {
   console.error(`\n✖ ${msg}`);
   process.exit(1);
 }
 
-function lstatOrNull(p) {
+function errorCode(e: unknown): string {
+  if (e instanceof Error) return (e as NodeJS.ErrnoException).code ?? e.message;
+  return String(e);
+}
+
+function lstatOrNull(p: string): fs.Stats | null {
   try {
     return fs.lstatSync(p);
   } catch {
@@ -84,7 +145,7 @@ function lstatOrNull(p) {
   }
 }
 
-function realOrNull(p) {
+function realOrNull(p: string): string | null {
   try {
     return fs.realpathSync(p);
   } catch {
@@ -92,12 +153,12 @@ function realOrNull(p) {
   }
 }
 
-function samePath(a, b) {
-  const norm = (x) => path.resolve(x).toLowerCase().replace(/[\\/]+$/, "");
-  return a && b && norm(a) === norm(b);
+function samePath(a: string | null, b: string | null): boolean {
+  const norm = (x: string) => path.resolve(x).toLowerCase().replace(/[\\/]+$/, "");
+  return Boolean(a && b && norm(a) === norm(b));
 }
 
-function repoVersion() {
+function repoVersion(): string {
   try {
     const hash = execFileSync("git", ["-C", REPO_DIR, "rev-parse", "--short", "HEAD"], {
       stdio: ["ignore", "pipe", "ignore"],
@@ -111,8 +172,8 @@ function repoVersion() {
 }
 
 // El archivo admite solo pares "clave: valor" de un nivel; no requiere un analizador YAML.
-function readConfig() {
-  const config = {};
+function readConfig(): Record<string, string> {
+  const config: Record<string, string> = {};
   try {
     for (const line of fs.readFileSync(CONFIG_PATH, "utf8").split(/\r?\n/)) {
       const m = line.match(/^\s*([A-Za-z_][\w-]*)\s*:\s*(.*?)\s*$/);
@@ -124,9 +185,9 @@ function readConfig() {
   return config;
 }
 
-function writeConfig(config) {
+function writeConfig(config: Record<string, string>): void {
   const lines = [
-    "# Configuración de agents-playbook. La genera install.mjs; puede editarse a mano.",
+    "# Configuración de agents-playbook. La genera install.ts; puede editarse a mano.",
     "# idioma: idioma de lo que redacta la skill en los proyectos (es | en).",
     ...Object.entries(config).map(([k, v]) => `${k}: ${v}`),
   ];
@@ -134,29 +195,29 @@ function writeConfig(config) {
   fs.writeFileSync(CONFIG_PATH, lines.join("\n") + "\n");
 }
 
-function currentLang() {
+function currentLang(): Lang {
   const lang = readConfig().idioma;
-  return LANGS[lang] ? lang : "es";
+  return isLang(lang) ? lang : "es";
 }
 
-function timestamp() {
+function timestamp(): string {
   return new Date().toISOString().replace(/[:.]/g, "-");
 }
 
 // Qué hay en el destino: nada, nuestro enlace, nuestra copia u otra cosa.
-function inspect(dest) {
+function inspect(dest: string): State {
   const st = lstatOrNull(dest);
   if (!st) return { kind: "none" };
   // Solo lstat dice si el destino mismo es un enlace (en Windows, también las junctions).
   // Comparar rutas reales no sirve: la carpeta padre puede ser un enlace (p. ej. ~/.claude/skills).
   if (st.isSymbolicLink()) {
     const real = realOrNull(dest);
-    return { kind: samePath(real, realOrNull(SKILL_SRC)) ? "our-link" : "foreign-link", target: real };
+    return samePath(real, realOrNull(SKILL_SRC)) ? { kind: "our-link", target: real } : { kind: "foreign-link", target: real };
   }
   const markerPath = path.join(dest, MARKER);
   if (fs.existsSync(markerPath)) {
     try {
-      return { kind: "our-copy", info: JSON.parse(fs.readFileSync(markerPath, "utf8")) };
+      return { kind: "our-copy", info: JSON.parse(fs.readFileSync(markerPath, "utf8")) as InstallInfo };
     } catch {
       return { kind: "our-copy", info: {} };
     }
@@ -164,7 +225,7 @@ function inspect(dest) {
   return { kind: "foreign" };
 }
 
-function describe(state) {
+function describe(state: State): string {
   switch (state.kind) {
     case "none":
       return "no instalada";
@@ -174,13 +235,27 @@ function describe(state) {
       return `instalada (copia, versión ${state.info.version ?? "?"}, ${state.info.date ?? "?"})`;
     case "foreign-link":
       return `ocupada por un enlace a otra carpeta: ${state.target}`;
-    default:
+    case "foreign":
       return "ocupada por otra carpeta (no la instaló este script)";
   }
 }
 
-function backup(p, dryRun) {
-  const dest = path.join(BACKUP_ROOT, timestamp(), path.basename(path.dirname(path.dirname(p))) + "-" + path.basename(path.dirname(p)), path.basename(p));
+function removeLink(p: string): void {
+  // En Windows una junction se borra como carpeta vacía (rmdir), sin tocar su destino.
+  try {
+    fs.unlinkSync(p);
+  } catch {
+    fs.rmdirSync(p);
+  }
+}
+
+function backup(p: string, dryRun: boolean): string {
+  const dest = path.join(
+    BACKUP_ROOT,
+    timestamp(),
+    path.basename(path.dirname(path.dirname(p))) + "-" + path.basename(path.dirname(p)),
+    path.basename(p),
+  );
   if (dryRun) return dest;
   fs.mkdirSync(path.dirname(dest), { recursive: true });
   const st = lstatOrNull(p);
@@ -199,38 +274,30 @@ function backup(p, dryRun) {
   return dest;
 }
 
-function removeLink(p) {
-  // En Windows una junction se borra como carpeta vacía (rmdir), sin tocar su destino.
-  try {
-    fs.unlinkSync(p);
-  } catch {
-    fs.rmdirSync(p);
-  }
-}
-
-function createLink(dest) {
+function createLink(dest: string): void {
   const type = process.platform === "win32" ? "junction" : "dir";
   fs.symlinkSync(SKILL_SRC, dest, type);
 }
 
-function createCopy(dest, scope) {
+function createCopy(dest: string, scope: Scope): void {
   fs.cpSync(SKILL_SRC, dest, { recursive: true });
-  const info = { skill: SKILL_NAME, version: repoVersion(), date: new Date().toISOString(), scope };
+  const info: InstallInfo = { skill: SKILL_NAME, version: repoVersion(), date: new Date().toISOString(), scope };
   fs.writeFileSync(path.join(dest, MARKER), JSON.stringify(info, null, 2) + "\n");
 }
 
 // Varios agentes pueden compartir la misma carpeta: por configuración (codex y agents en un
 // proyecto) o porque una carpeta de skills es un enlace a otra (p. ej. ~/.claude/skills →
 // ~/.agents/skills). Se agrupan por la ruta real de la carpeta de skills.
-function resolveTargets(agentIds, scope, projectDir) {
-  const seen = new Map();
+function resolveTargets(agentIds: string[], scope: Scope, projectDir: string): Target[] {
+  const seen = new Map<string, Target>();
   for (const id of agentIds) {
+    if (!isAgentId(id)) fail(`Agente desconocido: "${id}". Opciones: ${Object.keys(AGENTS).join(", ")}`);
     const a = AGENTS[id];
-    if (!a) fail(`Agente desconocido: "${id}". Opciones: ${Object.keys(AGENTS).join(", ")}`);
     const dir = scope === "global" ? a.global() : a.project(projectDir);
     const dest = path.join(dir, SKILL_NAME);
     const key = path.join(realOrNull(dir) ?? path.resolve(dir), SKILL_NAME).toLowerCase();
-    if (seen.has(key)) seen.get(key).agents.push(id);
+    const existing = seen.get(key);
+    if (existing) existing.agents.push(id);
     else seen.set(key, { dest, agents: [id] });
   }
   return [...seen.values()];
@@ -238,10 +305,20 @@ function resolveTargets(agentIds, scope, projectDir) {
 
 // ---------- comandos ----------
 
-function install({ scope, projectDir, agentIds, mode, replaceLegacy, lang, dryRun }) {
+interface InstallArgs {
+  scope: Scope;
+  projectDir: string;
+  agentIds: string[];
+  mode: Mode;
+  replaceLegacy: boolean;
+  lang?: Lang;
+  dryRun: boolean;
+}
+
+function install({ scope, projectDir, agentIds, mode, replaceLegacy, lang, dryRun }: InstallArgs): void {
   if (!fs.existsSync(path.join(SKILL_SRC, "SKILL.md"))) fail(`No se encuentra ${path.join(SKILL_SRC, "SKILL.md")}`);
   const prefix = dryRun ? "[simulación] " : "";
-  const results = [];
+  const results: string[] = [];
 
   for (const { dest, agents } of resolveTargets(agentIds, scope, projectDir)) {
     const state = inspect(dest);
@@ -261,7 +338,7 @@ function install({ scope, projectDir, agentIds, mode, replaceLegacy, lang, dryRu
         try {
           createLink(dest);
         } catch (e) {
-          results.push(`! no se pudo crear el enlace (${e.code ?? e.message}); se copia en su lugar`);
+          results.push(`! no se pudo crear el enlace (${errorCode(e)}); se copia en su lugar`);
           createCopy(dest, scope);
           results.push(`✔ ${label}: copiada`);
           continue;
@@ -306,8 +383,8 @@ function install({ scope, projectDir, agentIds, mode, replaceLegacy, lang, dryRu
   }
 }
 
-function status({ scope, projectDir }) {
-  const scopes = scope ? [scope] : ["global", "project"];
+function status({ scope, projectDir }: { scope?: Scope; projectDir: string }): void {
+  const scopes: Scope[] = scope ? [scope] : ["global", "project"];
   for (const s of scopes) {
     console.log(`\n${s === "global" ? "Global" : `Proyecto (${projectDir})`}:`);
     for (const { dest, agents } of resolveTargets(Object.keys(AGENTS), s, projectDir)) {
@@ -321,7 +398,7 @@ function status({ scope, projectDir }) {
   if (legacy.length) console.log(`\nSkill anterior todavía presente: ${legacy.join(", ")} (usar --replace-legacy)`);
 }
 
-function uninstall({ scope, projectDir, agentIds, dryRun }) {
+function uninstall({ scope, projectDir, agentIds, dryRun }: { scope: Scope; projectDir: string; agentIds: string[]; dryRun: boolean }): void {
   const prefix = dryRun ? "[simulación] " : "";
   for (const { dest, agents } of resolveTargets(agentIds, scope, projectDir)) {
     const state = inspect(dest);
@@ -341,7 +418,7 @@ function uninstall({ scope, projectDir, agentIds, dryRun }) {
 
 // ---------- modo interactivo ----------
 
-async function ask(rl, question, choices, def) {
+async function ask<T extends string>(rl: readline.Interface, question: string, choices: Choice<T>[], def: T): Promise<T> {
   const list = choices.map((c, i) => `  ${i + 1}) ${c.label}${c.value === def ? " (por defecto)" : ""}`).join("\n");
   const answer = (await rl.question(`\n${question}\n${list}\n> `)).trim();
   if (!answer) return def;
@@ -353,7 +430,7 @@ async function ask(rl, question, choices, def) {
   return def;
 }
 
-async function interactive(base) {
+async function interactive(base: Options): Promise<void> {
   const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
   try {
     console.log(`Instalador de la skill "${SKILL_NAME}" (repositorio: ${REPO_DIR})`);
@@ -367,7 +444,7 @@ async function interactive(base) {
       ],
       "install",
     );
-    const scope = await ask(
+    const scope = await ask<Scope>(
       rl,
       "Alcance de la instalación:",
       [
@@ -395,7 +472,7 @@ async function interactive(base) {
 
     if (command === "uninstall") return uninstall({ scope, projectDir, agentIds, dryRun: base.dryRun });
 
-    const mode = await ask(
+    const mode = await ask<Mode>(
       rl,
       "Modo de instalación:",
       [
@@ -417,10 +494,10 @@ async function interactive(base) {
           "si",
         )) === "si";
     }
-    const lang = await ask(
+    const lang = await ask<Lang>(
       rl,
       "Idioma de lo que redacta la skill / Language of the generated documentation:",
-      Object.entries(LANGS).map(([value, label]) => ({ label, value })),
+      (Object.keys(LANGS) as Lang[]).map((value) => ({ label: LANGS[value], value })),
       base.lang ?? currentLang(),
     );
     const targets = resolveTargets(agentIds, scope, projectDir);
@@ -436,21 +513,32 @@ async function interactive(base) {
 // ---------- entrada ----------
 
 const { command, flags } = parseArgs(process.argv.slice(2));
-const [major] = process.versions.node.split(".").map(Number);
-if (major < 18) fail(`Se requiere Node 18 o superior (versión actual: ${process.versions.node}).`);
+const [major, minor] = process.versions.node.split(".").map(Number);
+if (major < 22 || (major === 22 && minor < 18)) {
+  fail(`Se requiere Node 22.18 o superior (versión actual: ${process.versions.node}).`);
+}
 
-const base = {
-  scope: flags.scope,
-  projectDir: path.resolve(flags.project ?? process.cwd()),
-  agentIds: (flags.agents ?? "claude,agents").split(",").map((s) => s.trim()).filter(Boolean),
-  mode: flags.mode,
+const flag = (name: string): string | undefined => {
+  const v = flags[name];
+  return typeof v === "string" ? v : undefined;
+};
+
+const scopeFlag = flag("scope");
+const modeFlag = flag("mode");
+const langFlag = flag("lang");
+if (scopeFlag !== undefined && scopeFlag !== "global" && scopeFlag !== "project") fail('--scope debe ser "global" o "project"');
+if (modeFlag !== undefined && modeFlag !== "link" && modeFlag !== "copy") fail('--mode debe ser "link" o "copy"');
+if (langFlag !== undefined && !isLang(langFlag)) fail(`--lang debe ser uno de: ${Object.keys(LANGS).join(", ")}`);
+
+const base: Options = {
+  scope: scopeFlag as Scope | undefined,
+  projectDir: path.resolve(flag("project") ?? process.cwd()),
+  agentIds: (flag("agents") ?? "claude,agents").split(",").map((s) => s.trim()).filter(Boolean),
+  mode: modeFlag as Mode | undefined,
   replaceLegacy: Boolean(flags["replace-legacy"]),
-  lang: flags.lang,
+  lang: langFlag as Lang | undefined,
   dryRun: Boolean(flags["dry-run"]),
 };
-if (base.scope && !["global", "project"].includes(base.scope)) fail('--scope debe ser "global" o "project"');
-if (base.mode && !["link", "copy"].includes(base.mode)) fail('--mode debe ser "link" o "copy"');
-if (base.lang && !LANGS[base.lang]) fail(`--lang debe ser uno de: ${Object.keys(LANGS).join(", ")}`);
 
 if (!command || (!flags.yes && command === "install" && !base.scope)) {
   await interactive(base);
@@ -458,10 +546,10 @@ if (!command || (!flags.yes && command === "install" && !base.scope)) {
   status(base);
 } else if (command === "install") {
   if (!base.scope) fail("Falta --scope global|project");
-  install({ ...base, mode: base.mode ?? (base.scope === "global" ? "link" : "copy") });
+  install({ ...base, scope: base.scope, mode: base.mode ?? (base.scope === "global" ? "link" : "copy") });
 } else if (command === "uninstall") {
   if (!base.scope) fail("Falta --scope global|project");
-  uninstall(base);
+  uninstall({ ...base, scope: base.scope });
 } else {
   fail(`Comando desconocido: "${command}". Usar install, status o uninstall.`);
 }

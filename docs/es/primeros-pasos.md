@@ -6,7 +6,7 @@ Esta guía describe cómo instalar la skill y aplicarla por primera vez a un pro
 
 ```mermaid
 flowchart LR
-    A[Clonar el repositorio] --> B[node install.mjs]
+    A[Clonar el repositorio] --> B[node install.ts]
     B --> C{¿Dónde?}
     C -->|Global| D[Enlace en ~/.claude/skills<br/>y ~/.agents/skills]
     C -->|Un proyecto| E[Copia en .claude/skills<br/>o .agents/skills]
@@ -17,8 +17,8 @@ flowchart LR
 
 ## 1. Requisitos
 
-- **Node 18 o superior**, únicamente para ejecutar el instalador. No descarga paquetes: es un único
-  archivo sin dependencias.
+- **Node 22.18 o superior**, únicamente para ejecutar el instalador. Es un único archivo TypeScript que Node
+  ejecuta directamente: sin compilación, sin dependencias y sin descargas.
 - Un agente compatible con skills en formato `SKILL.md`: Claude Code, Codex, Gemini CLI, OpenCode u
   otro que siga el estándar Agent Skills.
 
@@ -27,7 +27,7 @@ flowchart LR
 ```bash
 git clone https://github.com/Juan-David-Molina-Ruano/agents-playbook.git
 cd agents-playbook
-node install.mjs
+node install.ts
 ```
 
 Sin argumentos, el instalador solicita las opciones de forma interactiva. También admite las
@@ -35,13 +35,13 @@ opciones directamente:
 
 ```bash
 # Global y enlazada al repositorio (recomendado)
-node install.mjs install --scope global --mode link --yes
+node install.ts install --scope global --mode link --yes
 
 # Global, con la documentación de los proyectos en inglés
-node install.mjs install --scope global --mode link --lang en --yes
+node install.ts install --scope global --mode link --lang en --yes
 
 # Solo en un proyecto, como copia
-node install.mjs install --scope project --project ../mi-proyecto --mode copy --yes
+node install.ts install --scope project --project ../mi-proyecto --mode copy --yes
 ```
 
 ### Instalación global o por proyecto
@@ -91,7 +91,7 @@ Sin ese archivo, el idioma es español. Al reinstalar sin `--lang` se conserva e
 ## 3. Verificación
 
 ```bash
-node install.mjs status
+node install.ts status
 ```
 
 El comando indica, para cada destino, si la skill está enlazada, copiada o ausente, y el idioma
@@ -129,6 +129,6 @@ El detalle de cada subcomando está en [Comandos](comandos.md).
 
 ```bash
 git pull                                       # instalación global enlazada: no requiere más pasos
-node install.mjs install --scope project ...   # instalación por copia: reinstalar
-node install.mjs uninstall --scope global      # elimina solo lo instalado por este script
+node install.ts install --scope project ...   # instalación por copia: reinstalar
+node install.ts uninstall --scope global      # elimina solo lo instalado por este script
 ```
