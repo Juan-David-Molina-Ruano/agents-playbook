@@ -30,7 +30,7 @@ works even when nobody else has the skill installed.
 The skill is written in Spanish and writes in the language chosen at installation time. With
 `--lang en`, everything it writes in a project (`AGENTS.md`, guides, specs, runbooks, plans and
 reports) is in English. Folder and section names the skill relies on to recognize a project
-(`docs/estandar/`, `docs/personal/`, `docs/brain/`, «Reglas personales») keep their original names.
+(`docs/estandar/`, `docs/personal/`, `docs/brain/`, «Reglas personales») keep their original names. Details in [Getting started](docs/getting-started.md#language).
 
 The choice is stored in `~/.agents-playbook/config.yml` and can be edited by hand:
 
@@ -79,11 +79,18 @@ deploy.
 
 ## Documentation
 
-The detailed guides are in Spanish:
-[getting started](docs/primeros-pasos.md), [commands](docs/comandos.md),
-[how it works](docs/como-funciona.md), [specs](docs/specs.md),
-[personal rules and subagents](docs/reglas-personales.md), [memory with Engram](docs/engram.md)
-and [improving the skill](docs/contribuir.md).
+| Guide | Contents |
+| --- | --- |
+| [Getting started](docs/getting-started.md) | Requirements, global or per-project installation, language, first use |
+| [Commands](docs/commands.md) | Each subcommand, when to use it and what it produces |
+| [How it works](docs/how-it-works.md) | Segments, rule layers and resulting project structure |
+| [Specs](docs/specs.md) | IDs, YAML metadata and the lifecycle of a spec |
+| [Personal rules and subagents](docs/personal-rules.md) | The `docs/personal/` folder and where each subagent is referenced |
+| [Memory with Engram](docs/engram.md) | What it is, why it is recommended and how to work without it |
+| [Improving the skill](docs/contributing.md) | From a failure to a rule, and how to add a stack or a provider |
+
+The guides are also available [in Spanish](README.es.md#documentación). The diagrams contain
+Spanish text.
 
 ## Requirements
 

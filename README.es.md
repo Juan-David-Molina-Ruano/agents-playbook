@@ -37,10 +37,10 @@ node install.mjs
 
 A continuación, en el proyecto: `/playbook init` si ya tiene código, o `/playbook nuevo` si está
 vacío. Las opciones de instalación, la verificación y la actualización se describen en
-**[Primeros pasos](docs/primeros-pasos.md)**.
+**[Primeros pasos](docs/es/primeros-pasos.md)**.
 
 La skill redacta en español por defecto. Con `--lang en` en el instalador, todo lo que escribe en
-los proyectos queda en inglés ([detalle](docs/primeros-pasos.md#idioma)).
+los proyectos queda en inglés ([detalle](docs/es/primeros-pasos.md#idioma)).
 
 ## Flujo de trabajo
 
@@ -63,13 +63,13 @@ instala dependencias y no despliega.
 
 | Guía | Contenido |
 | --- | --- |
-| [Primeros pasos](docs/primeros-pasos.md) | Requisitos, instalación global o por proyecto, idioma, primer uso |
-| [Comandos](docs/comandos.md) | Cada subcomando, cuándo se usa y qué produce |
-| [Cómo funciona](docs/como-funciona.md) | Segmentos, capas de reglas y estructura resultante en el proyecto |
-| [Specs](docs/specs.md) | IDs, metadatos YAML y ciclo de vida de una spec |
-| [Reglas personales y subagentes](docs/reglas-personales.md) | La carpeta `docs/personal/` y dónde se referencia cada subagente |
-| [Memoria con Engram](docs/engram.md) | Qué es, por qué se recomienda y cómo se trabaja sin ella |
-| [Mejorar la skill](docs/contribuir.md) | De un fallo a una regla, y cómo agregar un stack o un proveedor |
+| [Primeros pasos](docs/es/primeros-pasos.md) | Requisitos, instalación global o por proyecto, idioma, primer uso |
+| [Comandos](docs/es/comandos.md) | Cada subcomando, cuándo se usa y qué produce |
+| [Cómo funciona](docs/es/como-funciona.md) | Segmentos, capas de reglas y estructura resultante en el proyecto |
+| [Specs](docs/es/specs.md) | IDs, metadatos YAML y ciclo de vida de una spec |
+| [Reglas personales y subagentes](docs/es/reglas-personales.md) | La carpeta `docs/personal/` y dónde se referencia cada subagente |
+| [Memoria con Engram](docs/es/engram.md) | Qué es, por qué se recomienda y cómo se trabaja sin ella |
+| [Mejorar la skill](docs/es/contribuir.md) | De un fallo a una regla, y cómo agregar un stack o un proveedor |
 
 ## Requisitos
 

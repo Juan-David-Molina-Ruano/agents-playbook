@@ -1,6 +1,6 @@
 # Reglas personales y subagentes
 
-[← Volver al inicio](../README.es.md)
+[← Volver al inicio](../../README.es.md) · [English](../personal-rules.md)
 
 Cada persona trabaja de una forma distinta: una aprueba cada commit, otra delega en subagentes,
 otra exige auditoría de dependencias. Esas preferencias **no pertenecen al proyecto**, por lo que no

@@ -1,11 +1,11 @@
 # Mejorar la skill
 
-[← Volver al inicio](../README.es.md)
+[← Volver al inicio](../../README.es.md) · [English](../contributing.md)
 
 La skill no es un documento cerrado: se amplía con lo que se aprende en cada proyecto. Este es el
 circuito:
 
-![Ciclo de trabajo](img/flujo.svg)
+![Ciclo de trabajo](../img/flujo.svg)
 
 ## De un fallo a una regla general
 
@@ -73,3 +73,4 @@ comandos, configuración recomendada, reglas de implementación y lo que el diag
 - [ ] Si se agregó un archivo, `SKILL.md` lo cita en «Archivos de esta skill».
 - [ ] `node install.mjs status` sigue mostrando la instalación correcta.
 - [ ] El cambio se registra con un issue y se integra mediante un pull request que lo cierra.
+- [ ] Si cambia una guía de `docs/es/`, cambia también su versión en inglés en `docs/`.
