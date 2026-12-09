@@ -16,6 +16,18 @@ subcomando, la skill diagnostica el proyecto y propone el que corresponde.
 | [`personal`](#personal) | Se incorpora una persona o cambia su configuración | Sus reglas en `docs/personal/`, fuera de git |
 | [`estado`](#estado) | En cualquier momento | Documentos presentes, faltantes y desactualizados |
 
+Los subcomandos admiten alias en inglés: `new`, `update`, `learn` y `status`. `init`, `spec` y
+`personal` se escriben igual en ambos idiomas.
+
+## Idioma de redacción
+
+La skill redacta en el idioma configurado en `~/.agents-playbook/config.yml` (español si no hay
+configuración; ver [Primeros pasos](primeros-pasos.md#idioma)). Eso incluye los documentos del
+proyecto, el panorama, el plan y el informe de cierre. Los nombres de carpetas y secciones que la
+skill usa para reconocer el proyecto (`docs/estandar/`, `docs/personal/`, «Reglas personales»,
+estados de las specs) no se traducen. Un proyecto ya documentado conserva su idioma salvo que se
+pida cambiarlo.
+
 ## Cómo determina la skill qué hacer
 
 Todo subcomando comienza con un diagnóstico **de solo lectura**. No se escribe ningún archivo hasta

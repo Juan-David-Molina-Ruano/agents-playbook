@@ -1,7 +1,7 @@
 ---
 name: playbook
-description: Playbook de trabajo con agentes. Crea o actualiza la documentación y las reglas de un proyecto (AGENTS.md, CLAUDE.md, docs/estandar, docs/personal, índice, specs, pruebas, runbooks de despliegue, DESIGN.md, cerebro del proyecto) con un núcleo transversal más módulos por stack (Node, React, Rust…) e infraestructura (Cloudflare, Vercel…). Usar al iniciar un proyecto nuevo, al incorporar uno existente sin reglas, cuando se pida "configurar la documentación", "setup del proyecto", "playbook init", "actualizar las reglas", registrar una lección aprendida, o antes de delegar trabajo a agentes en un proyecto sin reglas escritas.
-argument-hint: "[init | nuevo | spec <tema> | actualizar | aprender <lección> | personal | estado]"
+description: Playbook de trabajo con agentes. Crea o actualiza la documentación y las reglas de un proyecto (AGENTS.md, CLAUDE.md, docs/estandar, docs/personal, índice, specs, pruebas, runbooks de despliegue, DESIGN.md, cerebro del proyecto) con un núcleo transversal más módulos por stack (Node, React, Rust…) e infraestructura (Cloudflare, Vercel…). Usar al iniciar un proyecto nuevo, al incorporar uno existente sin reglas, cuando se pida "configurar la documentación", "setup del proyecto", "playbook init", "actualizar las reglas", registrar una lección aprendida, o antes de delegar trabajo a agentes en un proyecto sin reglas escritas. También ante pedidos en inglés: "set up project docs", "agent rules", "playbook init", "update the rules".
+argument-hint: "[init | nuevo/new | spec <tema> | actualizar/update | aprender/learn <lección> | personal | estado/status]"
 ---
 
 # Playbook de trabajo con agentes
@@ -24,6 +24,30 @@ recibido: `$ARGUMENTS`. Sin argumento, diagnosticar (paso 1) y proponer el subco
 | `aprender <lección>` | Tras un fallo o hallazgo | Registra la regla donde corresponde (proyecto o módulo del playbook) |
 | `personal` | Persona nueva en el proyecto, o cambio en su configuración | Copia su perfil de reglas a `docs/personal/` (no se versiona) y documenta sus subagentes |
 | `estado` | Cuando haga falta | Informa qué documentos del playbook tiene el proyecto, cuáles faltan y cuáles están desactualizados |
+
+Alias en inglés, equivalentes en todo: `new` (`nuevo`), `update` (`actualizar`), `learn`
+(`aprender`), `status` (`estado`). `init`, `spec` y `personal` son iguales en ambos idiomas.
+
+## Idioma de redacción
+
+La skill está escrita en español, pero redacta en el idioma que la persona configuró, para que la
+documentación del proyecto quede en el idioma de quien la va a leer y mantener.
+
+- **Dónde se lee:** clave `idioma` de `~/.agents-playbook/config.yml` (`es` o `en`). Si el archivo
+  no existe o no tiene la clave, el idioma es español. El instalador escribe ese archivo con
+  `--lang`.
+- **Qué se redacta en ese idioma:** todo lo que la skill escribe en el proyecto (`AGENTS.md`,
+  `CLAUDE.md`, `docs/`, specs, runbooks, `DESIGN.md`, cerebro), además del panorama, el plan y el
+  informe de cierre. Las plantillas de `assets/` y las reglas de `references/` se traducen al
+  escribirlas, sin cambiar su contenido.
+- **Qué no se traduce:** los nombres de los que dependen el diagnóstico, `actualizar` y
+  `.gitignore`: las carpetas `docs/estandar/`, `docs/personal/`, `docs/deploy/`, `docs/specs/` y
+  `docs/brain/`, los nombres de archivo que vienen de la skill, la sección «Reglas personales» del
+  `AGENTS.md`, los estados de una spec y las marcas `[pendiente: …]` y `[DUDA: …]`. Si se
+  tradujeran, la skill dejaría de reconocer el proyecto como propio.
+- **Proyecto ya documentado:** conserva el idioma en que está escrito, aunque la configuración diga
+  otro. Solo se cambia si la persona lo pide.
+- La conversación con la persona sigue el idioma en que ella escribe.
 
 ## Cómo está organizada la skill
 
@@ -101,6 +125,8 @@ Mirar, sin modificar nada:
   de diseño, `.gitignore`.
 - Requerimientos sin documentar (PDF, transcripciones) que convenga procesar antes.
 - Subagentes que la persona tenga (ver «Agentes y delegación»).
+- El idioma de redacción (ver «Idioma de redacción») y, si el proyecto ya tiene documentación, el
+  idioma en que está escrita.
 - Si hay memoria persistente (herramientas de Engram) disponible; si la hay, empezar con su
   contexto del proyecto (ver `nucleo/memoria.md`). Si no, anotarlo una vez y seguir.
 
