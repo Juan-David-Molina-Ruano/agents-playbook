@@ -37,6 +37,9 @@ opciones directamente:
 # Global y enlazada al repositorio (recomendado)
 node install.mjs install --scope global --mode link --yes
 
+# Global, con la documentación de los proyectos en inglés
+node install.mjs install --scope global --mode link --lang en --yes
+
 # Solo en un proyecto, como copia
 node install.mjs install --scope project --project ../mi-proyecto --mode copy --yes
 ```
@@ -63,6 +66,23 @@ La opción `--agents` define los destinos (por defecto, ambos):
 | `claude` | `~/.claude/skills/` | `.claude/skills/` | Claude Code (y OpenCode, por compatibilidad) |
 | `agents` | `~/.agents/skills/` | `.agents/skills/` | Codex, Gemini CLI, OpenCode y otros |
 
+### Idioma
+
+La opción `--lang es|en` (o la pregunta correspondiente del modo interactivo) define el idioma en
+que la skill redacta en los proyectos: `AGENTS.md`, guías, specs, runbooks, planes e informes. La
+skill está escrita en español; con `en`, el agente traduce las plantillas al escribirlas. Los
+nombres de carpetas y secciones que la skill usa para orientarse (`docs/estandar/`,
+`docs/personal/`, `docs/brain/`, «Reglas personales») no se traducen.
+
+La elección se guarda en `~/.agents-playbook/config.yml`, que vale para cualquier modo de
+instalación y puede editarse a mano:
+
+```yaml
+idioma: en
+```
+
+Sin ese archivo, el idioma es español. Al reinstalar sin `--lang` se conserva el valor guardado.
+
 > [!NOTE]
 > Si en el destino existe un elemento con el mismo nombre, el instalador lo traslada a
 > `~/.agents-playbook/backups/<fecha>/`. No elimina ningún archivo. Con `--dry-run` muestra las
@@ -74,7 +94,8 @@ La opción `--agents` define los destinos (por defecto, ambos):
 node install.mjs status
 ```
 
-El comando indica, para cada destino, si la skill está enlazada, copiada o ausente. En el agente,
+El comando indica, para cada destino, si la skill está enlazada, copiada o ausente, y el idioma
+configurado. En el agente,
 la skill debe figurar como `playbook` en la lista de skills disponibles.
 
 ## 4. Primer uso

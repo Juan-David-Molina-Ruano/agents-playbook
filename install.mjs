@@ -11,7 +11,8 @@
 //   --project <ruta>         proyecto destino (por defecto, la carpeta actual)
 //   --agents a,b             claude, agents (por defecto: ambos)
 //   --mode link|copy         link: enlace al repositorio (mejora continua); copy: copia fija
-//   --replace-legacy         trasladar a respaldo la skill anterior "playbook-docs" (solo global)
+//   --lang es|en             idioma de lo que redacta la skill (por defecto: el configurado, o es)
+//   --replace-legacy        trasladar a respaldo la skill anterior "playbook-docs" (solo global)
 //   --yes                    no preguntar; usar las opciones dadas
 //   --dry-run                mostrar qué haría, sin tocar nada
 
@@ -29,7 +30,11 @@ const MARKER = ".playbook-install.json";
 const REPO_DIR = path.dirname(fileURLToPath(import.meta.url));
 const SKILL_SRC = path.join(REPO_DIR, "skill");
 const HOME = os.homedir();
-const BACKUP_ROOT = path.join(HOME, ".agents-playbook", "backups");
+const CONFIG_DIR = path.join(HOME, ".agents-playbook");
+const BACKUP_ROOT = path.join(CONFIG_DIR, "backups");
+// Preferencias de la skill para este usuario. La skill lee la clave "idioma" al redactar.
+const CONFIG_PATH = path.join(CONFIG_DIR, "config.yml");
+const LANGS = { es: "Español", en: "English" };
 
 // Carpetas de skills (verificado en la documentación oficial, 2026-12):
 // - Claude Code lee ~/.claude/skills y .claude/skills.
@@ -103,6 +108,35 @@ function repoVersion() {
   } catch {
     return "sin-commit";
   }
+}
+
+// El archivo admite solo pares "clave: valor" de un nivel; no requiere un analizador YAML.
+function readConfig() {
+  const config = {};
+  try {
+    for (const line of fs.readFileSync(CONFIG_PATH, "utf8").split(/\r?\n/)) {
+      const m = line.match(/^\s*([A-Za-z_][\w-]*)\s*:\s*(.*?)\s*$/);
+      if (m) config[m[1]] = m[2].replace(/^["']|["']$/g, "");
+    }
+  } catch {
+    // Sin archivo: valores por defecto.
+  }
+  return config;
+}
+
+function writeConfig(config) {
+  const lines = [
+    "# Configuración de agents-playbook. La genera install.mjs; puede editarse a mano.",
+    "# idioma: idioma de lo que redacta la skill en los proyectos (es | en).",
+    ...Object.entries(config).map(([k, v]) => `${k}: ${v}`),
+  ];
+  fs.mkdirSync(CONFIG_DIR, { recursive: true });
+  fs.writeFileSync(CONFIG_PATH, lines.join("\n") + "\n");
+}
+
+function currentLang() {
+  const lang = readConfig().idioma;
+  return LANGS[lang] ? lang : "es";
 }
 
 function timestamp() {
@@ -204,7 +238,7 @@ function resolveTargets(agentIds, scope, projectDir) {
 
 // ---------- comandos ----------
 
-function install({ scope, projectDir, agentIds, mode, replaceLegacy, dryRun }) {
+function install({ scope, projectDir, agentIds, mode, replaceLegacy, lang, dryRun }) {
   if (!fs.existsSync(path.join(SKILL_SRC, "SKILL.md"))) fail(`No se encuentra ${path.join(SKILL_SRC, "SKILL.md")}`);
   const prefix = dryRun ? "[simulación] " : "";
   const results = [];
@@ -249,6 +283,16 @@ function install({ scope, projectDir, agentIds, mode, replaceLegacy, dryRun }) {
     }
   }
 
+  if (lang) {
+    const config = readConfig();
+    if (config.idioma === lang) {
+      results.push(`= idioma: ${lang} (${LANGS[lang]}), sin cambios`);
+    } else {
+      if (!dryRun) writeConfig({ ...config, idioma: lang });
+      results.push(`✔ ${prefix}idioma: ${lang} (${LANGS[lang]}) en ${CONFIG_PATH}`);
+    }
+  }
+
   console.log("\n" + results.join("\n"));
   console.log(`\nRespaldos: ${BACKUP_ROOT}`);
   if (scope === "project") {
@@ -270,6 +314,9 @@ function status({ scope, projectDir }) {
       console.log(`  ${agents.join(", ").padEnd(24)} ${describe(inspect(dest))}  ${dest}`);
     }
   }
+  const lang = currentLang();
+  const origin = fs.existsSync(CONFIG_PATH) ? CONFIG_PATH : "valor por defecto";
+  console.log(`\nIdioma de la documentación: ${lang} (${LANGS[lang]}) — ${origin}`);
   const legacy = LEGACY_SKILLS.map((n) => path.join(AGENTS.claude.global(), n)).filter((p) => lstatOrNull(p));
   if (legacy.length) console.log(`\nSkill anterior todavía presente: ${legacy.join(", ")} (usar --replace-legacy)`);
 }
@@ -370,11 +417,17 @@ async function interactive(base) {
           "si",
         )) === "si";
     }
+    const lang = await ask(
+      rl,
+      "Idioma de lo que redacta la skill / Language of the generated documentation:",
+      Object.entries(LANGS).map(([value, label]) => ({ label, value })),
+      base.lang ?? currentLang(),
+    );
     const targets = resolveTargets(agentIds, scope, projectDir);
     console.log(`\nSe va a ${mode === "link" ? "enlazar" : "copiar"} la skill en:\n${targets.map((t) => "  " + t.dest).join("\n")}`);
     const ok = await ask(rl, "¿Continuar?", [{ label: "Sí", value: "si" }, { label: "No", value: "no" }], "si");
     if (ok !== "si") return console.log("Operación cancelada; no se realizaron cambios.");
-    install({ scope, projectDir, agentIds, mode, replaceLegacy, dryRun: base.dryRun });
+    install({ scope, projectDir, agentIds, mode, replaceLegacy, lang, dryRun: base.dryRun });
   } finally {
     rl.close();
   }
@@ -392,10 +445,12 @@ const base = {
   agentIds: (flags.agents ?? "claude,agents").split(",").map((s) => s.trim()).filter(Boolean),
   mode: flags.mode,
   replaceLegacy: Boolean(flags["replace-legacy"]),
+  lang: flags.lang,
   dryRun: Boolean(flags["dry-run"]),
 };
 if (base.scope && !["global", "project"].includes(base.scope)) fail('--scope debe ser "global" o "project"');
 if (base.mode && !["link", "copy"].includes(base.mode)) fail('--mode debe ser "link" o "copy"');
+if (base.lang && !LANGS[base.lang]) fail(`--lang debe ser uno de: ${Object.keys(LANGS).join(", ")}`);
 
 if (!command || (!flags.yes && command === "install" && !base.scope)) {
   await interactive(base);
