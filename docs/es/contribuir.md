@@ -65,6 +65,28 @@ flowchart LR
 `stacks/otros.md` e `infra/otros.md` sirven como guía de las secciones que lleva un módulo:
 comandos, configuración recomendada, reglas de implementación y lo que el diagnóstico debe buscar.
 
+## Versiones
+
+Los releases siguen el [versionado semántico](https://semver.org/lang/es/): `MAYOR.MENOR.PARCHE`.
+Qué cuenta como cada nivel en esta skill:
+
+| Nivel | Cuándo | Ejemplos |
+| --- | --- | --- |
+| **Mayor** | Algo que funcionaba deja de funcionar sin cambios del lado de quien la usa | Subir la versión mínima de Node; renombrar el instalador o sus opciones; renombrar la skill o un subcomando; cambiar las carpetas que la skill crea en los proyectos de modo que `actualizar` no reconozca proyectos anteriores |
+| **Menor** | Se agrega o mejora algo y todo lo que funcionaba sigue funcionando | Un subcomando, una opción del instalador o un módulo de stack o proveedor nuevos; reglas nuevas en el núcleo; guías nuevas |
+| **Parche** | Se corrige algo sin agregar comportamiento | Un error del instalador, un enlace roto, una regla mal ubicada, la redacción |
+
+Los cambios que no llegan a quien usa la skill (configuración del repositorio, integración continua,
+`.gitattributes`) no generan un release propio: se publican con el siguiente.
+
+Cómo se publica un release:
+
+- Una versión por conjunto de pull requests integrados, no una por pull request.
+- Tag anotado `vX.Y.Z` sobre el merge commit del último pull request incluido.
+- Las notas empiezan con una línea que explica por qué es versión mayor, menor o parche, y siguen
+  con las secciones que apliquen: **Rompe compatibilidad**, **Novedades**, **Cambios**,
+  **Correcciones** y **Actualización**. Cada punto cita su issue o pull request.
+
 ## Antes de confirmar un cambio
 
 - [ ] No hay nombres de personas, empresas, cuentas, identificadores ni rutas de proyectos reales.
@@ -74,3 +96,4 @@ comandos, configuración recomendada, reglas de implementación y lo que el diag
 - [ ] `node install.ts status` sigue mostrando la instalación correcta.
 - [ ] El cambio se registra con un issue y se integra mediante un pull request que lo cierra.
 - [ ] Si cambia una guía de `docs/es/`, cambia también su versión en inglés en `docs/`.
+- [ ] El pull request indica si el cambio es mayor, menor o parche (ver [Versiones](#versiones)).

@@ -66,6 +66,28 @@ flowchart LR
 `stacks/otros.md` and `infra/otros.md` describe the sections a module needs: commands, recommended
 configuration, implementation rules and what the diagnosis should look for.
 
+## Versions
+
+Releases follow [semantic versioning](https://semver.org/): `MAJOR.MINOR.PATCH`. What counts as each
+level in this skill:
+
+| Level | When | Examples |
+| --- | --- | --- |
+| **Major** | Something that worked stops working without changes on the user's side | Raising the minimum Node version; renaming the installer or its options; renaming the skill or a subcommand; changing the folders the skill creates in projects so that `update` no longer recognizes earlier projects |
+| **Minor** | Something is added or improved and everything that worked keeps working | A new subcommand, installer option, stack or provider module; new rules in the core; new guides |
+| **Patch** | Something is fixed without adding behavior | An installer bug, a broken link, a misplaced rule, wording |
+
+Changes that do not reach people who use the skill (repository settings, CI, `.gitattributes`)
+do not get a release of their own; they ship with the next one.
+
+How a release is published:
+
+- One version per set of merged pull requests, not per pull request.
+- Annotated tag `vX.Y.Z` on the merge commit of the last pull request included.
+- Notes start with one line saying why it is a major, minor or patch version, followed by the
+  sections that apply: **Breaking changes**, **New**, **Changes**, **Fixes** and **Upgrading**.
+  Every item cites its issue or pull request.
+
 ## Before committing a change
 
 - [ ] No names of real people, companies, accounts, identifiers or project paths. Examples are
@@ -75,3 +97,4 @@ configuration, implementation rules and what the diagnosis should look for.
 - [ ] `node install.ts status` still shows the correct installation.
 - [ ] The change is registered with an issue and merged through a pull request that closes it.
 - [ ] If a guide in `docs/` changes, its counterpart in `docs/es/` changes too.
+- [ ] The pull request states whether the change is major, minor or patch (see [Versions](#versions)).
