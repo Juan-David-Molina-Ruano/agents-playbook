@@ -19,7 +19,7 @@ Cada consideración sigue la forma **Regla / Por qué / Cómo comprobarla**.
 ## Qué no va aquí
 
 Lo que cambia según la persona y la libertad que le da a su agente (subagentes, acciones
-reservadas, explicar cada comando, tono, specs, pruebas, rigor con dependencias) va en
+reservadas, explicación de los comandos, tono, specs, pruebas, rigor con dependencias) va en
 [`docs/personal/`](../personal/README.md), que no se versiona salvo su README.
 
 Las reglas del proyecto que sí detienen el trabajo están en `AGENTS.md` («Reglas que no se

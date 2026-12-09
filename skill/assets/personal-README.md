@@ -9,8 +9,8 @@ agente los lee además de `AGENTS.md`. Los nombres de archivo son libres.
 
 Lo que puede ir aquí es lo que depende de la configuración de cada persona y de la libertad que le da a su
 agente: subagentes que usa y qué se les copia en cada encargo (`agentes.md`), acciones que se
-reserva (commits, despliegues, migraciones, secretos), idioma y tono, si quiere que se le explique
-cada comando, cómo prefiere specs, pruebas o entregas, y qué tan estricta es con las dependencias.
+reserva (commits, despliegues, migraciones, secretos), idioma y tono, si quiere que se le expliquen
+los comandos, cómo prefiere specs, pruebas o entregas, y qué tan estricta es con las dependencias.
 
 Lo que vale para todo el equipo no va aquí: reglas de desarrollo en `docs/estandar/`, reglas del
 proyecto en `AGENTS.md`.

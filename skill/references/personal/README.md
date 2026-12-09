@@ -6,7 +6,7 @@ no se versiona (salvo su README), así cada integrante del equipo puede tener la
 
 | Archivo | Qué fija |
 | --- | --- |
-| `reglas-estrictas.md` | Explicar cada comando, commits solo a pedido, detenerse ante ambigüedad, quién corre qué pruebas |
+| `reglas-estrictas.md` | Explicar los comandos que modifican algo, commits solo a pedido, preguntar ante ambigüedad, quién ejecuta qué pruebas |
 | `acciones-reservadas.md` | Lo que el agente nunca ejecuta (commits, despliegues, migraciones, secretos, producción) y lo que sí puede |
 | `delegacion.md` | Cuándo delegar en subagentes y cómo preparar el encargo |
 | `cadena-de-suministro.md` | Dependencias, binarios y modelos: auditoría, versiones fijas, hashes, sin red |
