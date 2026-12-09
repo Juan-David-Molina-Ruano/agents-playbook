@@ -72,6 +72,6 @@ configuration, implementation rules and what the diagnosis should look for.
       fictitious.
 - [ ] The rule is in the right segment (for example, nothing stack-specific in the core).
 - [ ] If a file was added, `SKILL.md` lists it under «Archivos de esta skill».
-- [ ] `node install.mjs status` still shows the correct installation.
+- [ ] `node install.ts status` still shows the correct installation.
 - [ ] The change is registered with an issue and merged through a pull request that closes it.
 - [ ] If a guide in `docs/` changes, its counterpart in `docs/es/` changes too.

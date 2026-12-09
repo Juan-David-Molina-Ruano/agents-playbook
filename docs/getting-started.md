@@ -6,7 +6,7 @@ This guide describes how to install the skill and apply it to a project for the 
 
 ```mermaid
 flowchart LR
-    A[Clone the repository] --> B[node install.mjs]
+    A[Clone the repository] --> B[node install.ts]
     B --> C{Where?}
     C -->|Global| D[Link in ~/.claude/skills<br/>and ~/.agents/skills]
     C -->|One project| E[Copy in .claude/skills<br/>or .agents/skills]
@@ -17,8 +17,8 @@ flowchart LR
 
 ## 1. Requirements
 
-- **Node 18 or later**, only to run the installer. It downloads no packages: it is a single file
-  with no dependencies.
+- **Node 22.18 or later**, only to run the installer. It is a single TypeScript file that Node runs
+  directly: no build step, no dependencies, no downloads.
 - An agent that supports skills in `SKILL.md` format: Claude Code, Codex, Gemini CLI, OpenCode or
   any other that follows the Agent Skills standard.
 
@@ -27,7 +27,7 @@ flowchart LR
 ```bash
 git clone https://github.com/Juan-David-Molina-Ruano/agents-playbook.git
 cd agents-playbook
-node install.mjs
+node install.ts
 ```
 
 Without arguments, the installer asks for the options interactively. Options can also be passed
@@ -35,13 +35,13 @@ directly:
 
 ```bash
 # Global and linked to the repository (recommended)
-node install.mjs install --scope global --mode link --yes
+node install.ts install --scope global --mode link --yes
 
 # Global, with project documentation in English
-node install.mjs install --scope global --mode link --lang en --yes
+node install.ts install --scope global --mode link --lang en --yes
 
 # One project only, as a copy
-node install.mjs install --scope project --project ../my-project --mode copy --yes
+node install.ts install --scope project --project ../my-project --mode copy --yes
 ```
 
 ### Global or per-project installation
@@ -91,7 +91,7 @@ Without that file, the language is Spanish. Reinstalling without `--lang` keeps 
 ## 3. Verification
 
 ```bash
-node install.mjs status
+node install.ts status
 ```
 
 For each target, the command shows whether the skill is linked, copied or absent, and the
@@ -130,6 +130,6 @@ Each subcommand is described in [Commands](commands.md).
 
 ```bash
 git pull                                       # global linked installation: nothing else needed
-node install.mjs install --scope project ...   # copy installation: reinstall
-node install.mjs uninstall --scope global      # removes only what this script installed
+node install.ts install --scope project ...   # copy installation: reinstall
+node install.ts uninstall --scope global      # removes only what this script installed
 ```

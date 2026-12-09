@@ -30,7 +30,7 @@ funciona aunque nadie más la tenga instalada.
 ```bash
 git clone https://github.com/Juan-David-Molina-Ruano/agents-playbook.git
 cd agents-playbook
-node install.mjs
+node install.ts
 ```
 
 ![Proceso de instalación](docs/img/instalacion.svg)
@@ -73,8 +73,8 @@ instala dependencias y no despliega.
 
 ## Requisitos
 
-Node 18 o superior, únicamente para el instalador (un archivo sin dependencias). El resto del
-contenido son archivos Markdown.
+Node 22.18 o superior, únicamente para el instalador: un archivo TypeScript que Node ejecuta
+directamente, sin compilación ni dependencias. El resto del contenido son archivos Markdown.
 
 ## Licencia
 

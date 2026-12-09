@@ -45,10 +45,10 @@ Without that file, the language is Spanish. Reinstalling without `--lang` keeps 
 ```bash
 git clone https://github.com/Juan-David-Molina-Ruano/agents-playbook.git
 cd agents-playbook
-node install.mjs install --scope global --mode link --lang en --yes
+node install.ts install --scope global --mode link --lang en --yes
 ```
 
-Run `node install.mjs` without arguments for interactive mode, and `node install.mjs status` to see
+Run `node install.ts` without arguments for interactive mode, and `node install.ts status` to see
 where the skill is installed and which language is configured.
 
 | | Global (link) | Project (copy) |
@@ -94,8 +94,8 @@ Spanish text.
 
 ## Requirements
 
-Node 18 or later, only for the installer (a single file with no dependencies). Everything else is
-Markdown.
+Node 22.18 or later, only for the installer: a single TypeScript file that Node runs directly, with no build
+step and no dependencies. Everything else is Markdown.
 
 ## License
 
