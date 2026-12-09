@@ -10,10 +10,10 @@ Pautas de desarrollo que valen en cualquier proyecto, en `docs/estandar/`. Leerl
 implementar:
 
 - [`reglas-base.md`](docs/estandar/reglas-base.md): herramientas, implementación, una sola fuente
-  de verdad, validar entradas, reutilizar.
+  de verdad, validar entradas, reutilizar, cómo se encarga trabajo a un agente.
 - [`entrega.md`](docs/estandar/entrega.md): incrementos, checklists y memoria de fallos.
 - [`consideraciones-tecnicas.md`](docs/estandar/consideraciones-tecnicas.md): reglas aprendidas de
-  fallos, para no repetirlos (lectura obligatoria).
+  fallos, para no repetirlos. Conviene leerlas antes de implementar en el área afectada.
 - `stack-<nombre>.md`: reglas propias de cada tecnología del proyecto [listar los que apliquen].
 
 Son pautas flexibles: el agente desarrolla con libertad y solo lo marcado en «Reglas que no se
@@ -30,7 +30,7 @@ rompen» (más abajo) lo detiene.
 ## Reglas personales
 
 Lo que depende de la configuración de cada persona (si delega en subagentes y en cuáles, qué acciones se
-reserva como commits, despliegues o migraciones, si quiere que se le explique cada comando, el tono,
+reserva como commits, despliegues o migraciones, si quiere que se le expliquen los comandos, el tono,
 cómo prefiere specs y pruebas, qué tan estricta es con las dependencias) **no está en el repositorio**.
 
 Cada persona deja sus `.md` en `docs/personal/` (ver su [README](docs/personal/README.md); el resto
@@ -82,9 +82,10 @@ no inventa comandos. Si el proyecto es solo local, cómo se compila e instala.]
 
 ## Reglas que no se rompen
 
-Valen para cualquier persona y cualquier agente, aunque sus reglas personales sean más flexibles:
+Valen para cualquier persona y cualquier agente, aunque sus reglas personales sean más flexibles.
+Cada regla indica por qué existe:
 
 - Los secretos van en `.env` (o el mecanismo del proyecto), nunca en el repositorio; `.env.example` lleva
-  solo los nombres.
-- [Cuentas o servicios productivos: qué operaciones están permitidas y cuáles no.]
-- [Otras reglas del proyecto que detienen el trabajo.]
+  solo los nombres. Por qué: un secreto en el historial de git queda expuesto aunque se borre después.
+- [Cuentas o servicios productivos: qué operaciones están permitidas y cuáles no, y por qué.]
+- [Otras reglas del proyecto que detienen el trabajo, cada una con su motivo.]

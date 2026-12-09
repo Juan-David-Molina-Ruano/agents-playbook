@@ -33,7 +33,7 @@ flowchart LR
 
 | Archivo | Qué define |
 | --- | --- |
-| `reglas-estrictas.md` | Explicación previa de cada comando, no suponer decisiones, cuándo solicitar QA, uso de memoria si está disponible |
+| `reglas-estrictas.md` | Explicación previa de los comandos que modifican algo, no suponer decisiones, cuándo solicitar QA, uso de memoria si está disponible |
 | `acciones-reservadas.md` | Acciones que solo realiza la persona: commits, publicaciones, eliminaciones, cambios en producción |
 | `delegacion.md` | Cómo se delega en subagentes y qué contexto se les entrega |
 | `cadena-de-suministro.md` | Convierte en obligatorias las recomendaciones sobre dependencias (pnpm endurecido, `cargo audit`, `cargo deny`) |

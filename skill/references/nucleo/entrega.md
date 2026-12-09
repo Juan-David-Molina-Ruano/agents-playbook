@@ -16,6 +16,25 @@ persona y vive en sus reglas personales (ver `AGENTS.md`).
 - En comentarios de revisión, no etiquetar bots que disparan una revisión por cada mención y
   gastan créditos; lo pide la persona cuando lo necesite.
 
+## Tareas largas o sin supervisión
+
+Cuando un agente trabaja durante mucho tiempo o sin una persona atenta (ejecuciones programadas,
+lotes, integración continua):
+
+- **Límites reales y visibles.** Indicarle el tiempo y el presupuesto de tokens disponibles, y si
+  debe terminar rápido o puede usar todo lo disponible. Un agente que no conoce el límite calcula
+  mal su ritmo.
+- **Límites acordes a la tarea.** Un presupuesto insuficiente no ahorra: el agente deja la tarea a
+  medias y produce notas de traspaso que nadie retoma. Los límites estrictos se mantienen como
+  respaldo, no como forma de acortar el trabajo.
+- **Canal para reportar problemas.** Darle un lugar donde informar fallos de la tarea o del entorno
+  (un archivo que falta, una credencial que no funciona, una herramienta que falla sin error), por
+  ejemplo un archivo de incidencias o una nota en la spec. Esos reportes sirven también como
+  evidencia de lo ocurrido.
+- **Paradas que se deben evitar.** Si el agente tiende a detenerse antes de tiempo, nombrar los
+  tipos de parada que no corresponden (por ejemplo, pedir confirmación para pasos ya aprobados),
+  manteniendo las aprobaciones que sí son obligatorias.
+
 ## Memoria de fallos
 
 Cuando algo se rompe por una falta de contexto que se podía prever, la regla corta que lo habría

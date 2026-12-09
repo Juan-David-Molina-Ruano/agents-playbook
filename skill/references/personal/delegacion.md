@@ -26,21 +26,23 @@ es una **sesión aparte**.
 
 ## El encargo (briefing)
 
-Todo encargo lleva, en este orden:
+El agente no hereda la conversación: el encargo es todo lo que sabe. Un buen encargo contiene
+lo siguiente, en el orden que resulte más claro:
 
-1. **Objetivo:** qué se quiere lograr, en una o dos frases.
-2. **Contexto del proyecto:** qué leer y dónde (índice de documentación, spec, documento
-   de marca, inventario de componentes, capturas de referencia, comandos para correr
-   el proyecto).
-3. **Reglas del proyecto que aplican:** **copiadas en el encargo**, no solo mencionadas.
-   El agente no hereda la conversación. Ejemplos: «partir de los componentes del sistema
-   de diseño», «textos de interfaz en tono neutro», «sin fuentes ni scripts de terceros».
-4. **Restricciones:** qué no modificar, en qué entorno trabajar (solo local) y qué acciones
-   están reservadas a la persona (ver `entrega-y-acciones-reservadas.md`).
-5. **Entregable y formato:** qué devuelve y dónde deja los archivos, si los hay.
-6. **Criterio de hecho:** cómo se sabe que terminó bien.
-7. **Si falta información:** devolver preguntas concretas. **No inventar** el estilo, el
-   comportamiento ni una decisión de negocio.
+- **Objetivo y motivo:** qué se quiere lograr y para qué, en una o dos frases.
+- **Contexto del proyecto:** qué leer y dónde (índice de documentación, spec, documento de
+  marca, inventario de componentes, capturas de referencia, comandos para ejecutar el proyecto).
+- **Reglas del proyecto que aplican:** **copiadas en el encargo**, no solo mencionadas. Ejemplos:
+  «partir de los componentes del sistema de diseño», «textos de interfaz en tono neutro», «sin
+  fuentes ni scripts de terceros».
+- **Restricciones:** qué no modificar, en qué entorno trabajar (solo local) y qué acciones están
+  reservadas a la persona (ver `acciones-reservadas.md`).
+- **Entregable y formato:** qué devuelve y dónde deja los archivos, si los hay.
+- **Criterio de finalización:** cómo se sabe que terminó bien.
+- **Si falta información:** devolver preguntas concretas en lugar de suponer el estilo, el
+  comportamiento o una decisión de negocio.
+
+El encargo describe qué se necesita, no cómo hacerlo paso a paso: el agente decide el método.
 
 ## Lo que devuelve el agente
 

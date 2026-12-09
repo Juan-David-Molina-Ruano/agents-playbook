@@ -1,7 +1,7 @@
 # Consideraciones técnicas
 
 Reglas aprendidas de fallos reales, escritas como principios que valen en cualquier
-proyecto. Lectura obligatoria al empezar a implementar.
+proyecto. Conviene leerlas antes de implementar: cada una evita un fallo que ya ocurrió.
 
 > **Catálogo del playbook.** Este archivo es la fuente de todas las reglas generales. Al
 > llevarlo a un proyecto (`docs/estandar/consideraciones-tecnicas.md`) se copian **solo las

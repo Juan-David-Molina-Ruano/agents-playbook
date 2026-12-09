@@ -32,3 +32,30 @@ implementa. Son pautas, no frenos; no reemplazan el criterio de quien desarrolla
 - Verificar con el código real, no por estimación visual: al hacer que una pantalla se parezca a otra,
   leer los puntos de corte, alturas y condiciones de la original.
 - Las estimaciones son rangos orientativos, sujetos a datos, diseño, revisión y validación.
+
+## Encargos a agentes
+
+Cómo se escribe una instrucción para un agente, ya sea en una spec, en el `AGENTS.md`, en una
+regla o en un encargo a un subagente. Los modelos actuales planifican, verifican su trabajo y
+deciden cuándo delegar sin que se les indique; la estructura que compensaba esas carencias en
+modelos anteriores hoy limita el resultado y aumenta el costo.
+
+- **Objetivo, motivo y criterio de finalización.** Indicar qué se quiere, para qué y cómo se sabe
+  que está terminado. El método lo decide el agente.
+- **Pasos solo cuando el orden importa.** Una secuencia se prescribe únicamente si su orden o su
+  completitud son necesarios (por ejemplo, el respaldo antes de una migración). En otro caso, se
+  enumera lo que debe cumplirse.
+- **Sin refuerzos.** No usar mayúsculas ni términos como «IMPORTANTE», «CRÍTICO» o «SIEMPRE» para
+  pedir más cuidado: el agente lo interpreta como señal de esfuerzo extra y añade trabajo
+  innecesario. Si un resultado es superficial, se ajusta el nivel de esfuerzo del agente o se
+  aclara el objetivo.
+- **Sin rituales de verificación.** No pedir «revisar dos veces» ni revisiones intermedias por
+  cada paso. Se verifica el trabajo terminado contra el criterio de finalización y, si falla, se
+  devuelve el fallo concreto.
+- **Reglas que se adaptan al contexto.** Preferir reglas que remitan al código existente («seguir
+  la densidad de comentarios, los nombres y el estilo del código que rodea el cambio») a reglas
+  fijas («no escribir comentarios»).
+- **Cada regla dice cuándo aplica y por qué.** Una regla sin motivo no se puede aplicar con
+  criterio en los casos que no describe. Las reglas que ya no corresponden se eliminan.
+- **Se mantienen los límites duros:** acciones reservadas a la persona, aprobaciones obligatorias,
+  datos de producción y secretos. Ninguna de estas pautas los flexibiliza.

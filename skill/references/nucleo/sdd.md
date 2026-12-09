@@ -165,13 +165,15 @@ Si una spec ya escrita no la tiene, se agrega al retomarla, antes de implementar
 
 ## Cómo se entrega una tarea a un agente
 
-Una tarea a la vez, con contexto, límites y una forma de comprobar el resultado:
+Una tarea a la vez, con contexto, límites y una forma de comprobar el resultado. El encargo
+incluye:
 
-1. Nombrar la spec por su ID (`SPEC-NNNN`) y enlazar su carpeta; no dejarla en la memoria del chat.
-2. Decir qué pruebas ya existen y que no se modifican.
-3. Indicar qué no se modifica.
-4. Pedir que corra las pruebas y muestre el resultado.
-5. Pedir que, si algo es ambiguo, se detenga y pregunte antes de suponer.
+- La spec por su ID (`SPEC-NNNN`) y el enlace a su carpeta, no un resumen en el chat.
+- Qué pruebas existen y que no se modifican, y qué partes del código quedan fuera.
+- El criterio de finalización: las pruebas en verde y su resultado visible en la entrega.
+- Que lo ambiguo se pregunte en lugar de suponerse.
+
+El método de implementación lo decide el agente (ver «Encargos a agentes» en `reglas-base.md`).
 
 ## Checklist antes de entregar una spec
 
