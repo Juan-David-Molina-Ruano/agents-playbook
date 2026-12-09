@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/img/banner.jpg" alt="Agents Playbook" width="800"></p>
+
 # Agents Playbook
 
 Skill (`playbook`) que establece en un proyecto **las reglas y la documentación necesarias para
