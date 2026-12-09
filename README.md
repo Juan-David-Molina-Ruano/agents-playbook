@@ -24,8 +24,8 @@ aunque nadie más la tenga instalada.
 ## Empezar
 
 ```bash
-git clone <url-de-este-repo> playbook-agentes
-cd playbook-agentes
+git clone https://github.com/Juan-David-Molina-Ruano/agents-playbook.git
+cd agents-playbook
 node install.mjs
 ```
 

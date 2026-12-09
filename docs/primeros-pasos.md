@@ -25,8 +25,8 @@ flowchart LR
 ## 2. Instalar
 
 ```bash
-git clone <url-de-este-repo> playbook-agentes
-cd playbook-agentes
+git clone https://github.com/Juan-David-Molina-Ruano/agents-playbook.git
+cd agents-playbook
 node install.mjs
 ```
 
@@ -63,7 +63,7 @@ permisos de administrador. La **copia** deja un `.playbook-install.json` con la 
 
 > [!NOTE]
 > Si en el destino ya había algo con el mismo nombre, el instalador lo mueve a
-> `~/.playbook-agentes/backups/<fecha>/`. Nunca borra nada. Con `--dry-run` muestra lo que haría
+> `~/.agents-playbook/backups/<fecha>/`. Nunca borra nada. Con `--dry-run` muestra lo que haría
 > sin tocar el disco.
 
 ## 3. Comprobar

@@ -29,7 +29,7 @@ const MARKER = ".playbook-install.json";
 const REPO_DIR = path.dirname(fileURLToPath(import.meta.url));
 const SKILL_SRC = path.join(REPO_DIR, "skill");
 const HOME = os.homedir();
-const BACKUP_ROOT = path.join(HOME, ".playbook-agentes", "backups");
+const BACKUP_ROOT = path.join(HOME, ".agents-playbook", "backups");
 
 // Carpetas de skills (verificado en la documentación oficial, 2026-12):
 // - Claude Code lee ~/.claude/skills y .claude/skills.
