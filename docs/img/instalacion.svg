@@ -43,5 +43,5 @@
   <text x="726" y="226" font-size="12.5" fill="#374151">Estándar Agent Skills:</text>
   <text x="726" y="244" font-size="12.5" fill="#374151">Codex · Gemini CLI · OpenCode</text>
 
-  <text x="40" y="298" font-size="12.5" fill="#6B7280">Lo que ya existía en el destino se mueve a ~/.playbook-agentes/backups. Nunca se borra.</text>
+  <text x="40" y="298" font-size="12.5" fill="#6B7280">Lo que ya existía en el destino se mueve a ~/.agents-playbook/backups. Nunca se borra.</text>
 </svg>
