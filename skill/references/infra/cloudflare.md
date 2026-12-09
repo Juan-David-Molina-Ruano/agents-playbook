@@ -30,6 +30,6 @@ nombres de variables y secretos (`wrangler secret`), nunca sus valores.
 - **Cuentas separadas:** el paso «Comparativa dev vs prod» se agrega solo si dev y prod son
   cuentas distintas (distinto Account ID). Con la misma cuenta y recursos distintos, se verifica
   el `--env` y los ids de la ficha.
-- `--remote` toca la base real; sin él, Wrangler opera sobre la copia local. Un comando remoto
+- `--remote` opera sobre la base real; sin él, Wrangler opera sobre la copia local. Un comando remoto
   nunca lo ejecuta el agente.
 - Los secretos se cargan con `wrangler secret put` por la persona; el agente solo los nombra.

@@ -10,7 +10,7 @@ reglas personales (para una persona). Lo propio de una tecnología está en su m
 
 ### Secretos
 
-- Fuera del repositorio: en `.env` o el gestor del entorno. El repo lleva solo los nombres
+- Fuera del repositorio: en `.env` o el gestor del entorno. El repositorio contiene solo los nombres
   (`.env.example`).
 - Nunca en registros, mensajes de error, URLs ni respuestas de la aplicación.
 - Si un secreto llegó al historial de git, se rota: borrarlo del archivo no alcanza.
@@ -19,7 +19,7 @@ reglas personales (para una persona). Lo propio de una tecnología está en su m
 
 - Toda entrada externa (formularios, API, archivos, argumentos, mensajes entre procesos) se valida
   al borde, con el mecanismo que ya use el proyecto, antes de usarla.
-- Consultas parametrizadas; nunca armar SQL, comandos de shell ni HTML concatenando texto externo.
+- Consultas parametrizadas; nunca construir SQL, comandos de shell ni HTML concatenando texto externo.
 - El tipo de un archivo lo dicta la extensión contra una lista permitida, no lo que declara quien
   lo sube (ver `consideraciones-tecnicas.md`).
 
@@ -63,11 +63,11 @@ consulta la **edición vigente** en el sitio de OWASP (cambian con los años).
 | Aplicación con modelos de IA | OWASP Top 10 for LLM Applications | Inyección de instrucciones, datos que salen hacia el modelo, salidas que se ejecutan |
 | Herramienta local o CLI | Recomendaciones base de este archivo | Entradas, archivos, permisos del proceso y dependencias son lo principal |
 
-En una spec que toca autenticación, autorización, archivos, pagos o datos personales, la sección
+En una spec que afecta a autenticación, autorización, archivos, pagos o datos personales, la sección
 «Impacto» menciona qué riesgos de la guía aplicable se consideraron.
 
 ## Revisión
 
-Antes de entregar un cambio que toca una de esas áreas, revisar el diff contra estas
+Antes de entregar un cambio que afecta a una de esas áreas, revisar el diff contra estas
 recomendaciones y la guía que aplica. Si hay una skill o un subagente de revisión de seguridad
 disponible, usarlo en vez de improvisar.

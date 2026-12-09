@@ -111,7 +111,7 @@ Historia, prioridad, prueba independiente y escenarios de aceptación.
 Campo · tipo · obligatorio · formato · regla · ejemplo
 
 ## Impacto
-Qué módulos existentes toca, qué debe seguir funcionando igual, cómo se revierte.
+Qué módulos existentes se ven afectados, qué debe seguir funcionando igual, cómo se revierte.
 
 ## Criterios de éxito (medibles, sin tecnología)
 
@@ -145,12 +145,12 @@ Si una duda bloquea un supuesto, no se inventa comportamiento: se marca y se pre
 
 Las specs suelen explicar bien lo nuevo pero no qué puede romperse. Toda spec incluye:
 
-- **Qué módulos existentes toca** (tablas, consultas, endpoints, componentes
+- **Qué módulos existentes se ven afectados** (tablas, consultas, endpoints, componentes
   compartidos) más allá de la pantalla nueva.
 - **Qué debe seguir funcionando igual**, como criterio de regresión explícito, no un
   «no romper nada» genérico.
 - **Cómo se revierte** si algo sale mal (reversa de migración, interruptor, revertir
-  el cambio), cuando toca datos existentes o un flujo en producción.
+  el cambio), cuando afecta a datos existentes o un flujo en producción.
 
 Si una spec ya escrita no la tiene, se agrega al retomarla, antes de implementar.
 
@@ -158,7 +158,7 @@ Si una spec ya escrita no la tiene, se agrega al retomarla, antes de implementar
 
 - Partir de la transcripción o el documento original; un agente puede proponer el borrador
   y una persona lo revisa pregunta por pregunta.
-- Si el origen es un PDF, comprobar si trae imágenes embebidas (ver
+- Si el origen es un PDF, comprobar si contiene imágenes embebidas (ver
   `consideraciones-tecnicas.md`).
 - Donde el documento y la reunión se contradicen, manda la reunión más reciente, y la
   decisión previa queda marcada como reemplazada.
@@ -169,7 +169,7 @@ Una tarea a la vez, con contexto, límites y una forma de comprobar el resultado
 
 1. Nombrar la spec por su ID (`SPEC-NNNN`) y enlazar su carpeta; no dejarla en la memoria del chat.
 2. Decir qué pruebas ya existen y que no se modifican.
-3. Decir qué no se toca.
+3. Indicar qué no se modifica.
 4. Pedir que corra las pruebas y muestre el resultado.
 5. Pedir que, si algo es ambiguo, se detenga y pregunte antes de suponer.
 

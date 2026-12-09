@@ -2,7 +2,7 @@
 
 Este README es un catálogo **vivo**: se actualiza en el mismo cambio que
 agrega o elimina un componente o hook reutilizable (ver `docs/estandar/stack-react.md`).
-Solo entran acá piezas usadas en 2 o más lugares;
+Solo entran aquí piezas usadas en 2 o más lugares;
 los componentes de uso único no se listan, aunque estén escritos de forma
 genérica.
 
@@ -27,5 +27,5 @@ Helpers compartidos no-componentes, en `src/lib/` y `src/hooks/`.
 - Los componentes de uso único quedan excluidos de este catálogo aunque estén
   escritos de forma genérica: cada uno tiene un solo punto de composición
   hoy, así que no aplican como "reutilizables" según la regla de 2+ usos. Si
-  en el futuro se usan en un segundo lugar, agregarlos acá en el mismo
+  en el futuro se usan en un segundo lugar, agregarlos aquí en el mismo
   cambio.

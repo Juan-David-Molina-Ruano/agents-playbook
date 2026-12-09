@@ -42,7 +42,7 @@ Además de las reglas de interfaz del catálogo (`nucleo/consideraciones-tecnica
 
 ### Un listado nuevo sigue el patrón responsive del resto
 
-- **Regla:** filtros secundarios en una hoja en pantallas chicas; tabla o tarjetas según
+- **Regla:** filtros secundarios en una hoja en pantallas pequeñas; tabla o tarjetas según
   el ancho **real de la lista**, no de la ventana; paginación con tope; ningún elemento
   queda solo en su fila con un hueco al lado; las tarjetas conservan las funciones de la
   tabla (selección múltiple y acciones por fila).

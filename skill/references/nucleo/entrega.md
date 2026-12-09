@@ -24,5 +24,5 @@ evitado se agrega a la documentación, no solo a la memoria de la sesión:
 - Si el principio sirve en cualquier proyecto: `consideraciones-tecnicas.md`.
 - Si depende de la tecnología o del dominio del proyecto: la documentación de ese proyecto.
 
-El detalle completo del caso va en la memoria de sesión o en el documento del módulo; acá y allá
+El detalle completo del caso va en la memoria de sesión o en el documento del módulo; aquí y allí
 solo la regla accionable.

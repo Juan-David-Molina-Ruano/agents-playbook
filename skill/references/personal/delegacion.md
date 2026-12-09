@@ -4,7 +4,7 @@ Los subagentes son **opcionales** y los define cada persona (en `~/.claude/agent
 `.claude/agents/` o el equivalente de su herramienta). Si existen, deben ser genéricos: traen el
 *cómo* de su rol y nada de ningún proyecto. Quien los invoca (el orquestador, normalmente la sesión
 principal) pone el *qué* y todo el contexto del proyecto en cada encargo. Un encargo sin contexto
-produce trabajo genérico; un encargo bien armado produce trabajo que encaja.
+produce trabajo genérico; un encargo bien preparado produce trabajo que encaja.
 
 Los agentes que la persona usa en un proyecto se listan en `docs/personal/agentes.md` (no se
 versiona), con las reglas del proyecto que se copian en cada encargo.
@@ -13,11 +13,11 @@ versiona), con las reglas del proyecto que se copian en cada encargo.
 
 Delegar cuando la tarea:
 
-- **ensucia el contexto**: leer muchos archivos, correr pruebas con salida larga, procesar
+- **satura el contexto**: leer muchos archivos, correr pruebas con salida larga, procesar
   documentos extensos, revisar capturas;
 - o **se puede hacer en paralelo** con otra, porque no depende de ella.
 
-No delegar: conversaciones, decisiones, ediciones chicas ni nada que necesite una
+No delegar: conversaciones, decisiones, ediciones pequeñas ni nada que necesite una
 respuesta de la persona. Un agente arranca sin memoria y gasta recursos; para una lectura
 puntual conviene hacerla directo.
 
@@ -35,7 +35,7 @@ Todo encargo lleva, en este orden:
 3. **Reglas del proyecto que aplican:** **copiadas en el encargo**, no solo mencionadas.
    El agente no hereda la conversación. Ejemplos: «partir de los componentes del sistema
    de diseño», «textos de interfaz en tono neutro», «sin fuentes ni scripts de terceros».
-4. **Restricciones:** qué no tocar, en qué entorno trabajar (solo local) y qué acciones
+4. **Restricciones:** qué no modificar, en qué entorno trabajar (solo local) y qué acciones
    están reservadas a la persona (ver `entrega-y-acciones-reservadas.md`).
 5. **Entregable y formato:** qué devuelve y dónde deja los archivos, si los hay.
 6. **Criterio de hecho:** cómo se sabe que terminó bien.
@@ -44,7 +44,7 @@ Todo encargo lleva, en este orden:
 
 ## Lo que devuelve el agente
 
-Un informe **corto**, para no ensuciar la sesión que lo invocó:
+Un informe **corto**, para no saturar la sesión que lo invocó:
 
 - **Resultado:** lo que se pidió, en pocas líneas.
 - **Evidencia:** rutas, números, capturas o el fragmento mínimo necesario.

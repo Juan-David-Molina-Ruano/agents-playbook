@@ -3,16 +3,16 @@
 [← Volver al inicio](../README.md)
 
 Una spec describe **qué** se va a construir y **cómo se sabe que está bien**, antes de escribir
-código. Con ella, el agente y la persona trabajan sobre lo mismo, y cualquier tarea se pide con una
+código. Con ella, el agente y la persona trabajan sobre la misma definición, y cualquier tarea se solicita con una
 frase corta: «implementar SPEC-0007».
 
-## Dónde viven
+## Ubicación
 
 ```
 docs/specs/
   README.md                    índice + siguiente ID libre
   0001-captura-de-audio/
-    spec.md                    la spec, con metadata YAML
+    spec.md                    la spec, con metadatos YAML
     plan.md                    plan de implementación (opcional)
     referencias/               material de origen (opcional)
   0002-exportar-reuniones/
@@ -22,10 +22,10 @@ docs/specs/
 - El ID es `SPEC-NNNN`, correlativo. **Nunca se reutiliza**, aunque la spec se descarte.
 - `/playbook spec <tema>` toma el siguiente ID libre, crea la carpeta y la suma al índice.
 
-## La metadata
+## Metadatos
 
-Cada `spec.md` empieza con un bloque YAML. Sirve para filtrar, ordenar y saber de un vistazo en
-qué está cada spec:
+Cada `spec.md` empieza con un bloque YAML. Permite filtrar, ordenar y conocer de inmediato el estado de
+cada spec:
 
 ```yaml
 ---
@@ -55,7 +55,7 @@ stateDiagram-v2
     en_revision --> aprobada: la persona aprueba
     aprobada --> en_progreso: se empieza a implementar
     en_progreso --> bloqueada: falta algo externo
-    bloqueada --> en_progreso: se destraba
+    bloqueada --> en_progreso: se resuelve el bloqueo
     en_progreso --> completada: pasan los escenarios
     borrador --> descartada
     aprobada --> reemplazada: otra spec la sustituye
@@ -77,7 +77,7 @@ stateDiagram-v2
 sequenceDiagram
     actor P as Persona
     participant A as Agente
-    participant R as Repo
+    participant R as Repositorio
     P->>A: /playbook spec exportar-reuniones
     A->>R: crea SPEC-0007 (borrador)
     A->>P: dudas: [DUDA: … — responde: persona]
@@ -89,8 +89,8 @@ sequenceDiagram
     A->>R: estado: completada
 ```
 
-Las dudas nunca se rellenan con supuestos: quedan marcadas como `[DUDA: … — responde: persona]`
+Las dudas no se completan con supuestos: quedan marcadas como `[DUDA: … — responde: persona]`
 hasta que alguien las responde. Si la spec nace de una transcripción o un documento, se parte de
 ese material y se guarda en `referencias/`.
 
-El detalle de cómo escribir una buena spec está en `skill/references/nucleo/sdd.md`.
+La guía para redactar una spec está en `skill/references/nucleo/sdd.md`.

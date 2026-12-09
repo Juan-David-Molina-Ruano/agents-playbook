@@ -1,6 +1,6 @@
 # Proveedor: otros
 
-Para un proveedor sin módulo propio, armar el runbook con la estructura transversal de
+Para un proveedor sin módulo propio, elaborar el runbook con la estructura transversal de
 `assets/deploy/runbook.md` y llenar cada paso con los comandos oficiales del proveedor,
 consultando su documentación actualizada:
 

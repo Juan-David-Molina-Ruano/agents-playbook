@@ -17,7 +17,7 @@ El agente revisa si tiene disponibles las herramientas de Engram (`mem_context`,
 
 - **Si las tiene:** las usa según el protocolo de abajo.
 - **Si no las tiene:** lo dice **una vez** («No tengo Engram disponible; trabajo solo con la
-  documentación del repo») y sigue. No insiste, no lo instala ni lo pide en cada respuesta. Lo que
+  documentación del repositorio») y sigue. No insiste, no lo instala ni lo pide en cada respuesta. Lo que
   habría guardado en la memoria y valga para otros va a la documentación (bitácora, ADR,
   consideraciones técnicas).
 
@@ -39,6 +39,6 @@ El agente revisa si tiene disponibles las herramientas de Engram (`mem_context`,
 ## Qué no va a la memoria
 
 - Secretos, credenciales o datos personales.
-- Lo que ya está en el repo (código, historial de git, documentos): se enlaza, no se copia.
+- Lo que ya está en el repositorio (código, historial de git, documentos): se enlaza, no se copia.
 - Reglas del equipo: van a la documentación versionada, porque la memoria de una persona no la ven
   los demás.

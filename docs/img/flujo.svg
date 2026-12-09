@@ -6,11 +6,11 @@
     </marker>
   </defs>
   <rect x="1" y="1" width="958" height="318" rx="16" fill="#FFFFFF" stroke="#E5E7EB"/>
-  <text x="40" y="44" font-size="20" font-weight="700" fill="#111827">Cómo se trabaja</text>
+  <text x="40" y="44" font-size="20" font-weight="700" fill="#111827">Flujo de trabajo</text>
 
   <!-- Paso 1 -->
   <rect x="40" y="76" width="160" height="104" rx="12" fill="#EEF2FF" stroke="#4F46E5"/>
-  <text x="120" y="104" font-size="13" font-weight="700" fill="#4F46E5" text-anchor="middle">1 · ARRANCAR</text>
+  <text x="120" y="104" font-size="13" font-weight="700" fill="#4F46E5" text-anchor="middle">1 · INICIAR</text>
   <text x="120" y="130" font-size="13.5" font-family="ui-monospace, Consolas, monospace" fill="#111827" text-anchor="middle">init</text>
   <text x="120" y="148" font-size="12" fill="#6B7280" text-anchor="middle">o</text>
   <text x="120" y="166" font-size="13.5" font-family="ui-monospace, Consolas, monospace" fill="#111827" text-anchor="middle">nuevo</text>
@@ -37,7 +37,7 @@
   <rect x="646" y="76" width="130" height="104" rx="12" fill="#FDF2F8" stroke="#DB2777"/>
   <text x="711" y="104" font-size="13" font-weight="700" fill="#DB2777" text-anchor="middle">4 · APRENDER</text>
   <text x="711" y="134" font-size="13.5" font-family="ui-monospace, Consolas, monospace" fill="#111827" text-anchor="middle">aprender</text>
-  <text x="711" y="158" font-size="12" fill="#6B7280" text-anchor="middle">si algo falló</text>
+  <text x="711" y="158" font-size="12" fill="#6B7280" text-anchor="middle">tras un fallo</text>
 
   <line x1="784" y1="128" x2="810" y2="128" stroke="#6B7280" stroke-width="2" marker-end="url(#f)"/>
 
@@ -50,11 +50,11 @@
 
   <!-- Retorno -->
   <path d="M874,188 C874,250 322,250 322,188" fill="none" stroke="#9CA3AF" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#f)"/>
-  <text x="598" y="266" font-size="12.5" fill="#6B7280" text-anchor="middle">la siguiente spec ya trae las lecciones de la anterior</text>
+  <text x="598" y="266" font-size="12.5" fill="#6B7280" text-anchor="middle">cada spec nueva incorpora las lecciones de la anterior</text>
 
   <text x="40" y="300" font-size="12.5" fill="#6B7280">En cualquier momento:</text>
   <text x="178" y="300" font-size="12.5" font-family="ui-monospace, Consolas, monospace" fill="#111827">personal</text>
-  <text x="248" y="300" font-size="12.5" fill="#6B7280">(tus reglas y subagentes) ·</text>
+  <text x="248" y="300" font-size="12.5" fill="#6B7280">(reglas y subagentes) ·</text>
   <text x="420" y="300" font-size="12.5" font-family="ui-monospace, Consolas, monospace" fill="#111827">estado</text>
-  <text x="472" y="300" font-size="12.5" fill="#6B7280">(qué tiene el proyecto, qué falta)</text>
+  <text x="472" y="300" font-size="12.5" fill="#6B7280">(documentos presentes y faltantes)</text>
 </svg>

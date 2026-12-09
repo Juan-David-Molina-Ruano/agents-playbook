@@ -1,6 +1,6 @@
 # Reglas estándar de desarrollo
 
-Lo que vale para cualquier persona y cualquier agente que trabaje en este repo, sin importar cómo
+Lo que vale para cualquier persona y cualquier agente que trabaje en este repositorio, sin importar cómo
 tenga configurado su entorno. Son **pautas flexibles**: guían cómo desarrollar bien, pero no
 frenan el trabajo. Vienen del playbook de trabajo con agentes ([fecha de adopción]).
 
@@ -16,7 +16,7 @@ frenan el trabajo. Vienen del playbook de trabajo con agentes ([fecha de adopci�
 
 Cada consideración sigue la forma **Regla / Por qué / Cómo comprobarla**.
 
-## Qué no va acá
+## Qué no va aquí
 
 Lo que cambia según la persona y la libertad que le da a su agente (subagentes, acciones
 reservadas, explicar cada comando, tono, specs, pruebas, rigor con dependencias) va en
