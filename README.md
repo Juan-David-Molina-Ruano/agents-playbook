@@ -1,5 +1,7 @@
 <p align="center"><img src="docs/img/banner.jpg" alt="Agents Playbook" width="800"></p>
 
+**Español** · [English](README.en.md)
+
 # Agents Playbook
 
 Skill (`playbook`) que establece en un proyecto **las reglas y la documentación necesarias para
@@ -37,6 +39,9 @@ A continuación, en el proyecto: `/playbook init` si ya tiene código, o `/playb
 vacío. Las opciones de instalación, la verificación y la actualización se describen en
 **[Primeros pasos](docs/primeros-pasos.md)**.
 
+La skill redacta en español por defecto. Con `--lang en` en el instalador, todo lo que escribe en
+los proyectos queda en inglés ([detalle](docs/primeros-pasos.md#idioma)).
+
 ## Flujo de trabajo
 
 ![Ciclo de trabajo](docs/img/flujo.svg)
@@ -58,7 +63,7 @@ instala dependencias y no despliega.
 
 | Guía | Contenido |
 | --- | --- |
-| [Primeros pasos](docs/primeros-pasos.md) | Requisitos, instalación global o por proyecto, primer uso |
+| [Primeros pasos](docs/primeros-pasos.md) | Requisitos, instalación global o por proyecto, idioma, primer uso |
 | [Comandos](docs/comandos.md) | Cada subcomando, cuándo se usa y qué produce |
 | [Cómo funciona](docs/como-funciona.md) | Segmentos, capas de reglas y estructura resultante en el proyecto |
 | [Specs](docs/specs.md) | IDs, metadatos YAML y ciclo de vida de una spec |
