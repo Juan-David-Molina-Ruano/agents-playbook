@@ -1,6 +1,6 @@
 # Primeros pasos
 
-[← Volver al inicio](../README.md)
+[← Volver al inicio](../../README.es.md) · [English](../getting-started.md)
 
 Esta guía describe cómo instalar la skill y aplicarla por primera vez a un proyecto.
 

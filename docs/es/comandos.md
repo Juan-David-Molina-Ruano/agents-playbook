@@ -1,6 +1,6 @@
 # Comandos
 
-[← Volver al inicio](../README.md)
+[← Volver al inicio](../../README.es.md) · [English](../commands.md)
 
 La skill se invoca con `/playbook <subcomando>`. En agentes sin comandos de barra se solicita por su
 nombre, por ejemplo: «usar la skill playbook para crear la spec de exportación a PDF». Sin

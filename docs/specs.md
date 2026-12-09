@@ -1,96 +1,108 @@
 # Specs
 
-[← Volver al inicio](../README.md)
+[← Back to home](../README.md) · [Español](es/specs.md)
 
-Una spec describe **qué** se va a construir y **cómo se sabe que está bien**, antes de escribir
-código. Con ella, el agente y la persona trabajan sobre la misma definición, y cualquier tarea se solicita con una
-frase corta: «implementar SPEC-0007».
+A spec describes **what** will be built and **how to know it is right**, before any code is written.
+With it, the agent and the person work from the same definition, and any task can be requested with
+a short sentence: "implement SPEC-0007".
 
-## Ubicación
+## Location
 
 ```
 docs/specs/
-  README.md                    índice + siguiente ID libre
-  0001-captura-de-audio/
-    spec.md                    la spec, con metadatos YAML
-    plan.md                    plan de implementación (opcional)
-    referencias/               material de origen (opcional)
-  0002-exportar-reuniones/
+  README.md                    index + next free ID
+  0001-audio-capture/
+    spec.md                    the spec, with YAML metadata
+    plan.md                    implementation plan (optional)
+    referencias/               source material (optional)
+  0002-export-meetings/
     spec.md
 ```
 
-- El ID es `SPEC-NNNN`, correlativo. **Nunca se reutiliza**, aunque la spec se descarte.
-- `/playbook spec <tema>` toma el siguiente ID libre, crea la carpeta y la suma al índice.
+- The ID is `SPEC-NNNN`, sequential. **It is never reused**, even if the spec is discarded.
+- `/playbook spec <topic>` takes the next free ID, creates the folder and adds it to the index.
 
-## Metadatos
+## Metadata
 
-Cada `spec.md` empieza con un bloque YAML. Permite filtrar, ordenar y conocer de inmediato el estado de
-cada spec:
+Every `spec.md` starts with a YAML block. It makes it possible to filter, sort and see the state of
+each spec at a glance. The keys and state values keep their Spanish names in every language,
+because the skill relies on them:
 
 ```yaml
 ---
 id: SPEC-0007
-titulo: Exportar reuniones a PDF
-descripcion: Permite exportar una reunión con sus notas curadas a un PDF.
+titulo: Export meetings to PDF
+descripcion: Exports a meeting with its curated notes to a PDF.
 estado: borrador
 prioridad: media
 creada: 2026-12-08
 actualizada: 2026-12-08
-responsable: dueño del producto
-origen: reunión de planificación
+responsable: product owner
+origen: planning meeting
 relacionadas: [SPEC-0002]
 reemplazada_por:
 ---
 
-# SPEC-0007: Exportar reuniones a PDF
+# SPEC-0007: Export meetings to PDF
 ```
 
-## Ciclo de vida
+## Lifecycle
+
+| State | Meaning |
+| --- | --- |
+| `borrador` | Draft |
+| `en-revision` | In review |
+| `aprobada` | Approved |
+| `en-progreso` | In progress |
+| `bloqueada` | Blocked |
+| `completada` | Completed |
+| `descartada` | Discarded |
+| `reemplazada` | Superseded |
 
 ```mermaid
 stateDiagram-v2
     [*] --> borrador: /playbook spec
-    borrador --> en_revision: sin dudas que bloqueen
-    en_revision --> borrador: hay cambios
-    en_revision --> aprobada: la persona aprueba
-    aprobada --> en_progreso: se empieza a implementar
-    en_progreso --> bloqueada: falta algo externo
-    bloqueada --> en_progreso: se resuelve el bloqueo
-    en_progreso --> completada: pasan los escenarios
+    borrador --> en_revision: no blocking questions
+    en_revision --> borrador: changes needed
+    en_revision --> aprobada: the person approves
+    aprobada --> en_progreso: implementation starts
+    en_progreso --> bloqueada: something external is missing
+    bloqueada --> en_progreso: the block is resolved
+    en_progreso --> completada: scenarios pass
     borrador --> descartada
-    aprobada --> reemplazada: otra spec la sustituye
+    aprobada --> reemplazada: another spec replaces it
     completada --> [*]
     descartada --> [*]
     reemplazada --> [*]
 ```
 
-| Estado | Quién lo cambia |
+| Transition | Who makes it |
 | --- | --- |
-| `borrador` → `en-revision` | El agente, cuando no quedan dudas que bloqueen |
-| `en-revision` → `aprobada` | **Solo la persona** |
-| `aprobada` → `en-progreso` → `completada` | El agente, al implementar y verificar |
-| `bloqueada`, `descartada`, `reemplazada` | El agente propone, la persona confirma |
+| `borrador` → `en-revision` | The agent, when no blocking questions remain |
+| `en-revision` → `aprobada` | **Only the person** |
+| `aprobada` → `en-progreso` → `completada` | The agent, while implementing and verifying |
+| `bloqueada`, `descartada`, `reemplazada` | The agent proposes, the person confirms |
 
-## De la idea al código
+## From idea to code
 
 ```mermaid
 sequenceDiagram
-    actor P as Persona
-    participant A as Agente
-    participant R as Repositorio
-    P->>A: /playbook spec exportar-reuniones
-    A->>R: crea SPEC-0007 (borrador)
-    A->>P: dudas: [DUDA: … — responde: persona]
-    P->>A: respuestas
+    actor P as Person
+    participant A as Agent
+    participant R as Repository
+    P->>A: /playbook spec export-meetings
+    A->>R: creates SPEC-0007 (borrador)
+    A->>P: questions: [DUDA: … — responde: persona]
+    P->>A: answers
     A->>R: estado: en-revision
-    P->>A: aprobada
-    P->>A: implementar SPEC-0007
-    A->>R: código + pruebas de los escenarios
+    P->>A: approved
+    P->>A: implement SPEC-0007
+    A->>R: code + tests for the scenarios
     A->>R: estado: completada
 ```
 
-Las dudas no se completan con supuestos: quedan marcadas como `[DUDA: … — responde: persona]`
-hasta que alguien las responde. Si la spec nace de una transcripción o un documento, se parte de
-ese material y se guarda en `referencias/`.
+Open questions are not filled in with assumptions: they stay marked as
+`[DUDA: … — responde: persona]` until someone answers them. If the spec comes from a transcript or a
+document, it starts from that material, which is stored in `referencias/`.
 
-La guía para redactar una spec está en `skill/references/nucleo/sdd.md`.
+The guide for writing a spec is `skill/references/nucleo/sdd.md` (in Spanish).

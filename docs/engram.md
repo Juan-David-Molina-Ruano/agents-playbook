@@ -1,69 +1,70 @@
-# Memoria persistente con Engram
+# Persistent memory with Engram
 
-[← Volver al inicio](../README.md)
+[← Back to home](../README.md) · [Español](es/engram.md)
 
-## El problema
+## The problem
 
-Un agente comienza cada sesión **sin recordar nada**. Lo que descubrió en una sesión anterior (un
-error y su causa, una decisión, una convención del equipo) se pierde al cerrarla o cuando el
-contexto se compacta. Sin memoria, vuelve a investigar lo mismo y puede repetir el mismo error.
+An agent starts every session **remembering nothing**. What it discovered in a previous session (an
+error and its cause, a decision, a team convention) is lost when the session closes or the context
+is compacted. Without memory, it investigates the same things again and may repeat the same mistake.
 
-## Qué es Engram
+## What Engram is
 
-[Engram](https://github.com/Gentleman-Programming/engram) es una memoria persistente para agentes
-de IA. Se conecta al agente por MCP y le proporciona herramientas para guardar y recuperar
-observaciones entre sesiones. Los datos se almacenan en el equipo local.
+[Engram](https://github.com/Gentleman-Programming/engram) is a persistent memory for AI agents. It
+connects to the agent through MCP and gives it tools to save and retrieve observations across
+sessions. Data is stored on the local machine.
 
 ```mermaid
 flowchart LR
-    subgraph S1[Sesión actual]
-        T1[Trabajo] -->|mem_save| M[(Engram)]
-        T1 -->|al cerrar:<br/>mem_session_summary| M
+    subgraph S1[Current session]
+        T1[Work] -->|mem_save| M[(Engram)]
+        T1 -->|on close:<br/>mem_session_summary| M
     end
-    subgraph S2[Sesión siguiente]
-        M -->|al empezar:<br/>mem_context| T2[Trabajo]
+    subgraph S2[Next session]
+        M -->|on start:<br/>mem_context| T2[Work]
         M -->|mem_search| T2
     end
 ```
 
-| Herramienta | Cuándo la usa el agente |
+| Tool | When the agent uses it |
 | --- | --- |
-| `mem_context` | Al comenzar, o al retomar después de una compactación |
-| `mem_search` / `mem_get_observation` | Cuando se hace referencia a trabajo anterior |
-| `mem_save` | Después de una decisión, un error corregido, un hallazgo o una convención |
-| `mem_session_summary` | Al cerrar: objetivo, hallazgos, trabajo realizado, siguientes pasos y archivos |
+| `mem_context` | At the start, or when resuming after a compaction |
+| `mem_search` / `mem_get_observation` | When earlier work is referenced |
+| `mem_save` | After a decision, a fixed error, a finding or a convention |
+| `mem_session_summary` | On close: goal, findings, work done, next steps and files |
 
-## Recomendada, no obligatoria
+## Recommended, not required
 
-No todos los entornos tienen Engram, y el proyecto funciona igual sin él. La skill lo trata así:
+Not every environment has Engram, and the project works the same without it. The skill handles it
+like this:
 
 ```mermaid
 flowchart TD
-    I[El agente comienza] --> Q{¿Dispone de las<br/>herramientas de Engram?}
-    Q -->|Sí| U[Las usa según el protocolo]
-    Q -->|No| N["Lo informa una vez:<br/>«Engram no está disponible; se trabaja con la documentación del repositorio»"]
-    N --> D[Lo que sea útil para otros<br/>se registra en la documentación]
+    I[The agent starts] --> Q{Are the Engram<br/>tools available?}
+    Q -->|Yes| U[Uses them according to the protocol]
+    Q -->|No| N["Reports it once:<br/>«Engram is not available; working with the repository documentation»"]
+    N --> D[Whatever is useful to others<br/>is recorded in the documentation]
 ```
 
-- **Si está disponible**, el agente la usa sin necesidad de que se le indique.
-- **Si no está disponible**, lo informa **una sola vez** y continúa. No insiste ni la instala.
-- Para hacerla obligatoria en un perfil, se indica en las [reglas personales](reglas-personales.md).
+- **If it is available**, the agent uses it without being told.
+- **If it is not available**, it reports this **only once** and continues. It does not insist or
+  install it.
+- To make it mandatory in a profile, state so in the [personal rules](personal-rules.md).
 
-La instalación se realiza según las instrucciones del
-[repositorio oficial](https://github.com/Gentleman-Programming/engram), que varían con cada versión
-y cada agente.
+Installation follows the instructions in the
+[official repository](https://github.com/Gentleman-Programming/engram), which vary with each version
+and each agent.
 
-## Memoria y documentación no compiten
+## Memory and documentation do not compete
 
-| | Engram | Documentación del repositorio |
+| | Engram | Repository documentation |
 | --- | --- | --- |
-| Quién la consulta | Solo la persona que la usa | Todo el equipo |
-| Propósito | Conservar lo que el agente aprendió durante el trabajo | Reglas, decisiones y estado del proyecto |
-| Fuente de verdad | No | **Sí** |
+| Who reads it | Only the person who uses it | The whole team |
+| Purpose | Keep what the agent learned while working | Rules, decisions and project state |
+| Source of truth | No | **Yes** |
 
-Lo que **no** se guarda en la memoria:
+What is **not** stored in memory:
 
-- Secretos, credenciales o datos personales.
-- Lo que ya está en el repositorio (código, historial, documentos): se enlaza, no se copia.
-- Reglas del equipo: se registran en la documentación, porque la memoria individual no es visible
-  para los demás.
+- Secrets, credentials or personal data.
+- What is already in the repository (code, history, documents): it is linked, not copied.
+- Team rules: they go in the documentation, because individual memory is not visible to others.
