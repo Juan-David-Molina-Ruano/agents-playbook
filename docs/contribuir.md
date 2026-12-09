@@ -1,6 +1,6 @@
 # Mejorar la skill
 
-[← Volver al inicio](../README.md)
+[← Volver al inicio](../README.es.md)
 
 La skill no es un documento cerrado: se amplía con lo que se aprende en cada proyecto. Este es el
 circuito:

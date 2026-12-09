@@ -1,6 +1,6 @@
 # Specs
 
-[← Volver al inicio](../README.md)
+[← Volver al inicio](../README.es.md)
 
 Una spec describe **qué** se va a construir y **cómo se sabe que está bien**, antes de escribir
 código. Con ella, el agente y la persona trabajan sobre la misma definición, y cualquier tarea se solicita con una

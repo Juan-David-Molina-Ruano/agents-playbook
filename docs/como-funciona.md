@@ -1,6 +1,6 @@
 # Cómo funciona
 
-[← Volver al inicio](../README.md)
+[← Volver al inicio](../README.es.md)
 
 Principio central: **lo que aplica a todos se escribe una sola vez, y lo que depende de un factor concreto se ubica en su
 propio módulo**. De este modo la skill se adapta a cada proyecto sin duplicar reglas.

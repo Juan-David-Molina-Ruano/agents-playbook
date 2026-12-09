@@ -1,83 +1,97 @@
 <p align="center"><img src="docs/img/banner.jpg" alt="Agents Playbook" width="800"></p>
 
-**Español** · [English](README.en.md)
+**English** · [Español](README.es.md)
 
 # Agents Playbook
 
-Skill (`playbook`) que establece en un proyecto **las reglas y la documentación necesarias para
-trabajar con agentes de IA**: Claude Code, Codex, Gemini CLI, OpenCode y cualquier otro compatible
-con `SKILL.md`. Además, mantiene esas reglas actualizadas con lo que se aprende en cada proyecto.
+A skill (`playbook`) that sets up in a project **the rules and documentation needed to work with
+AI agents**: Claude Code, Codex, Gemini CLI, OpenCode and any other agent compatible with
+`SKILL.md`. It also keeps those rules current with what is learned in each project.
 
-Los agentes obtienen mejores resultados cuando el proyecto documenta cómo se trabaja: qué comandos
-se usan, qué no se modifica, cómo se especifica una tarea y qué errores ya se cometieron. La skill
-redacta esa documentación a partir del repositorio y la guarda **dentro del proyecto**, de modo que
-funciona aunque nadie más la tenga instalada.
+Agents produce better results when the project documents how work is done: which commands are
+used, what must not be modified, how a task is specified and which mistakes have already been made.
+The skill writes that documentation from the repository and stores it **inside the project**, so it
+works even when nobody else has the skill installed.
 
-![Estructura de la skill y lo que deja en un proyecto](docs/img/estructura.svg)
+![Structure of the skill and what it leaves in a project](docs/img/estructura.svg)
 
-## Componentes
+## Components
 
-- **Núcleo:** lo aplicable a cualquier proyecto (forma de trabajo, specs, pruebas, seguridad,
-  despliegue, lecciones aprendidas). Se aplica siempre.
-- **Stacks e infraestructura:** módulos que se incorporan solo si el proyecto usa esa tecnología
-  (Node, React, Rust…) o ese proveedor (Cloudflare, Vercel…).
-- **Personal:** reglas estrictas y subagentes de cada persona, en `docs/personal/`, fuera de git.
-- **Precedencia:** ante un conflicto entre reglas, prevalece el proyecto, luego lo personal y por
-  último el estándar.
+- **Core:** what applies to any project (way of working, specs, tests, security, deployment,
+  lessons learned). Always applied.
+- **Stacks and infrastructure:** modules added only when the project uses that technology (Node,
+  React, Rust…) or that provider (Cloudflare, Vercel…).
+- **Personal:** each person's strict rules and subagents, in `docs/personal/`, outside git.
+- **Precedence:** when rules conflict, the project prevails, then personal rules, and finally the
+  standard.
 
-## Inicio
+## Language
+
+The skill is written in Spanish and writes in the language chosen at installation time. With
+`--lang en`, everything it writes in a project (`AGENTS.md`, guides, specs, runbooks, plans and
+reports) is in English. Folder and section names the skill relies on to recognize a project
+(`docs/estandar/`, `docs/personal/`, `docs/brain/`, «Reglas personales») keep their original names.
+
+The choice is stored in `~/.agents-playbook/config.yml` and can be edited by hand:
+
+```yaml
+idioma: en
+```
+
+Without that file, the language is Spanish. Reinstalling without `--lang` keeps the stored value.
+
+## Quick start
 
 ```bash
 git clone https://github.com/Juan-David-Molina-Ruano/agents-playbook.git
 cd agents-playbook
-node install.mjs
+node install.mjs install --scope global --mode link --lang en --yes
 ```
 
-![Proceso de instalación](docs/img/instalacion.svg)
+Run `node install.mjs` without arguments for interactive mode, and `node install.mjs status` to see
+where the skill is installed and which language is configured.
 
-A continuación, en el proyecto: `/playbook init` si ya tiene código, o `/playbook nuevo` si está
-vacío. Las opciones de instalación, la verificación y la actualización se describen en
-**[Primeros pasos](docs/primeros-pasos.md)**.
+| | Global (link) | Project (copy) |
+| --- | --- | --- |
+| Available in | Every project of the user | That project only |
+| Updates | Automatic, with `git pull` in this repository | By reinstalling |
+| Versioned with the project | No | Yes |
 
-La skill redacta en español por defecto. Con `--lang en` en el instalador, todo lo que escribe en
-los proyectos queda en inglés ([detalle](docs/primeros-pasos.md#idioma)).
+Then, in the project: `/playbook init` if it already has code, or `/playbook new` if it is empty.
+In agents without slash commands, ask for the skill by name: "use the playbook skill to run init".
 
-## Flujo de trabajo
+## Commands
 
-![Ciclo de trabajo](docs/img/flujo.svg)
-
-| Comando | Propósito |
+| Command | Purpose |
 | --- | --- |
-| `/playbook init` | Proyecto con código: lo analiza y redacta la documentación inicial |
-| `/playbook nuevo` | Proyecto vacío: crea la configuración base |
-| `/playbook spec <tema>` | Crea una spec con su ID (`SPEC-NNNN`) |
-| `/playbook aprender <lección>` | Convierte un fallo en una regla |
-| `/playbook actualizar` | Incorpora las novedades de la skill sin sobrescribir lo propio |
-| `/playbook personal` | Reglas personales y subagentes, fuera de git |
-| `/playbook estado` | Documentos presentes y faltantes en el proyecto |
+| `/playbook init` | Project with code: analyzes it and writes the initial documentation |
+| `/playbook new` | Empty project: creates the base configuration |
+| `/playbook spec <topic>` | Creates a spec with its ID (`SPEC-NNNN`) |
+| `/playbook learn <lesson>` | Turns a failure into a rule |
+| `/playbook update` | Incorporates new skill content without overwriting project-specific changes |
+| `/playbook personal` | Personal rules and subagents, outside git |
+| `/playbook status` | Documents present and missing in the project |
 
-No se escribe ningún archivo sin la aprobación previa del plan. La skill no hace commits, no
-instala dependencias y no despliega.
+Each command also accepts its Spanish name (`nuevo`, `aprender`, `actualizar`, `estado`).
 
-## Documentación
+No file is written before the plan is approved. The skill does not commit, install dependencies or
+deploy.
 
-| Guía | Contenido |
-| --- | --- |
-| [Primeros pasos](docs/primeros-pasos.md) | Requisitos, instalación global o por proyecto, idioma, primer uso |
-| [Comandos](docs/comandos.md) | Cada subcomando, cuándo se usa y qué produce |
-| [Cómo funciona](docs/como-funciona.md) | Segmentos, capas de reglas y estructura resultante en el proyecto |
-| [Specs](docs/specs.md) | IDs, metadatos YAML y ciclo de vida de una spec |
-| [Reglas personales y subagentes](docs/reglas-personales.md) | La carpeta `docs/personal/` y dónde se referencia cada subagente |
-| [Memoria con Engram](docs/engram.md) | Qué es, por qué se recomienda y cómo se trabaja sin ella |
-| [Mejorar la skill](docs/contribuir.md) | De un fallo a una regla, y cómo agregar un stack o un proveedor |
+## Documentation
 
-## Requisitos
+The detailed guides are in Spanish:
+[getting started](docs/primeros-pasos.md), [commands](docs/comandos.md),
+[how it works](docs/como-funciona.md), [specs](docs/specs.md),
+[personal rules and subagents](docs/reglas-personales.md), [memory with Engram](docs/engram.md)
+and [improving the skill](docs/contribuir.md).
 
-Node 18 o superior, únicamente para el instalador (un archivo sin dependencias). El resto del
-contenido son archivos Markdown.
+## Requirements
 
-## Licencia
+Node 18 or later, only for the installer (a single file with no dependencies). Everything else is
+Markdown.
 
-[GPL-3.0](LICENSE): permite usar, copiar, modificar y distribuir el contenido libremente. Toda
-versión modificada que se distribuya debe mantenerse abierta y bajo la misma licencia. Las
-contribuciones mediante pull request se aceptan bajo GPL-3.0.
+## License
+
+[GPL-3.0](LICENSE): the content may be used, copied, modified and distributed freely. Any modified
+version that is distributed must remain open and under the same license. Contributions through pull
+requests are accepted under GPL-3.0.
