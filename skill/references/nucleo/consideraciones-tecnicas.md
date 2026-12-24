@@ -174,6 +174,42 @@ herramienta) se consultan en su documentación oficial y se anotan en el proyect
 - **Por qué:** los párrafos bajo cada título saturaban la pantalla.
 - **Cómo comprobarla:** ningún párrafo fijo pasa de una línea, salvo un aviso de riesgo.
 
+### No consultar lo que no se ve
+
+- **Regla:** una aplicación que queda abierta mucho tiempo consulta en segundo plano solo lo
+  que está mostrando. Lo demás se lee al abrir su vista.
+- **Por qué:** con la ventana plegada, la aplicación seguía leyendo cada pocos segundos datos
+  que nadie veía, y gastaba procesador y batería todo el día.
+- **Cómo comprobarla:** medir el tiempo de procesador durante un período sin tocarla, con la
+  vista cerrada, antes y después del cambio.
+
+### Lo que se mueve junto sale de un solo valor
+
+- **Regla:** si varias propiedades cambian en la misma transición (ancho, alto, posición del
+  texto), todas se calculan desde un único progreso animado, no con una animación cada una.
+- **Por qué:** cada animación perseguía un destino que también se movía; el texto llegaba tarde
+  y el borde lo cortaba.
+- **Cómo comprobarla:** capturar la transición cuadro por cuadro y revisar los intermedios.
+
+### Una lista viva se ordena por algo que no cambia
+
+- **Regla:** una lista que se actualiza sola se ordena por un dato estable (identificador, fecha de
+  creación), no por uno que cambia mientras se mira, como un título o un estado.
+- **Por qué:** al cambiar el título de un elemento, los demás cambiaban de lugar y un clic en ese
+  momento caía sobre otro.
+- **Cómo comprobarla:** cambiar el nombre de un elemento con la lista abierta: nadie se mueve.
+
+## Sistema operativo
+
+### Un ajuste ajeno se anota antes de cambiarlo
+
+- **Regla:** antes de modificar una configuración del sistema que no es de la aplicación, se
+  guarda cómo estaba. Se devuelve al salir y también si la aplicación termina mal: desde otro
+  proceso o en el siguiente arranque. La anotación se borra solo cuando la devolución funcionó.
+- **Por qué:** un cierre forzado no ejecuta la limpieza normal, y el equipo de la persona queda
+  con un ajuste que no eligió.
+- **Cómo comprobarla:** terminar el proceso a la fuerza y verificar que el ajuste vuelve.
+
 ## Pruebas
 
 ### Lo que no se puede borrar no se prueba con fechas fijas
